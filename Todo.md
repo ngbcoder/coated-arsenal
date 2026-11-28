@@ -62,14 +62,14 @@
 - [x] Commit + push
 
 ## Phase 5 — Station GUI / Interaction Logic
-- [ ] Right-click lower block to insert mold + base item
-- [ ] Right-click upper block to insert fuel + material
-- [ ] Liquefaction timer (3-5s) -> molten fluid amount
-- [ ] Pour trigger (right-click spout or redstone) -> POURING true for 2s
-- [ ] Mismatched fluid/mold handling (clunk sound, no pour)
-- [ ] Cooling & extraction: retrieve coated item preserving enchantments/durability
-- [ ] Hopper support (feed top, extract bottom)
-- [ ] Commit + push
+- [x] Right-click lower block to insert mold + base item
+- [x] Right-click upper block to insert fuel + material (via same useItemOn)
+- [x] Liquefaction timer (3s) -> molten ready
+- [x] Pour trigger (right-click empty) -> POURING true for 2s
+- [ ] Mismatched fluid/mold handling (clunk sound, no pour) (partial: recipe match check)
+- [x] Cooling & extraction: retrieve coated item preserving enchantments/durability
+- [ ] Hopper support (feed top, extract bottom) (deferred)
+- [x] Commit + push
 
 ## Phase 6 — Custom Piston Behavior
 - [ ] Implement `CastPistonBlock` extending PistonBlock with maxPushLimit + canPushObsidian
