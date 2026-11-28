@@ -25,44 +25,68 @@
 - [x] Register `netherite_forged_sword` item
 - [x] Add item models/textures (placeholder)
 - [x] Add lang entries (en_us) for all new items
-- [x] Add vanilla recipe overrides to disable `stone_sword`
-- [x] Add vanilla recipe override to disable `iron_sword`
-- [x] Add vanilla recipe override to disable `golden_sword`
-- [x] Add vanilla recipe override to disable `diamond_sword`
+- [x] Add vanilla recipe overrides to disable `stone_sword`, `iron_sword`, `golden_sword`, `diamond_sword`, `copper_sword`
 - [x] Add vanilla recipe override to disable `netherite_sword` (smithing)
-- [x] Add vanilla recipe override to disable `copper_sword`
 - [ ] Verify wooden sword recipe remains (in-game check)
 - [x] Commit + push (items)
 
-## Phase 2 — Coating Recipe System
+## Phase 2 — Coating/Casting Recipe System
 - [x] Define `CoatingRecipe` JSON schema (input weapon, melted material, min heat, output weapon)
 - [x] Implement `CoatingRecipe` class + serializer
 - [x] Register recipe type & serializer
 - [x] Add coating recipes JSON for all 5 tiers (sword)
+- [ ] Adapt recipe to v2 schema (required_mold, base_item, molten_material, min_heat_tier, result)
+- [ ] Add mold item requirements (weapon_mold, mechanical_mold)
 - [x] Commit + push
 
-## Phase 3 — 2-Wide Casting Foundry Block
-- [ ] Implement `FoundryBlock` (LEFT/RIGHT blockstate, facing, synchronized breaking)
-- [ ] Implement `FoundryBlockEntity` (4 slots, meltTime, coatTime, NBT)
-- [ ] Create Blockbench model (32x16x16, left crucible + right basin)
-- [ ] Add block states / block model JSON
-- [ ] Register block + block entity
-- [ ] Add LIT blockstate (light 13)
+## Phase 3 — Vertical Casting Station Block (2-tall)
+- [ ] Implement `CastingStationBlock` (UPPER/LOWER DoubleBlockHalf, FACING, POURING, LIT, MOLD_TYPE)
+- [ ] Override `getPlacementState` / `onPlaced` to place both halves
+- [ ] Override `onBreak` to destroy both halves and drop inventory
+- [ ] Delegate interactions on either half to LOWER block entity
+- [ ] Implement `CastingStationBlockEntity` (stored on LOWER; moldSlot, baseItemSlot, materialSlot, fuelSlot, meltProgress, pourProgress, moltenFluidAmount, moltenFluidType)
+- [ ] NBT save/load for block entity
+- [ ] Sync state to clients (toUpdateTag / BlockEntityUpdateS2CPacket)
+- [ ] Add LIT light level 13
+- [ ] Register block + block entity + BlockItem
 - [ ] Commit + push
 
-## Phase 4 — Foundry GUI & Logic
-- [ ] Implement `FoundryScreenHandler` (4 slots + progress sync)
-- [ ] Implement `FoundryScreen` client GUI + progress bar
-- [ ] Wire melt timer + coat timer logic in block entity
-- [ ] Consume fuel based on tier min heat
-- [ ] Output coated weapon preserving enchantments/durability
-- [ ] Add smoke/spark particles on completion
-- [ ] Add sounds (sizzle, anvil clang, steam hiss)
+## Phase 4 — Molds & Base Items
+- [ ] Register `weapon_mold` item
+- [ ] Register `mechanical_mold` item
+- [ ] Register wooden trident item (if not vanilla) / use vanilla wooden trident
+- [ ] Register wooden piston base item (`wooden_piston`)
+- [ ] Register coated trident items (stone-clad ... netherite-forged)
+- [ ] Register coated piston items (stone-clad ... netherite-forged) with tier push limits
+- [ ] Add item models/textures (placeholder)
+- [ ] Add lang entries
 - [ ] Commit + push
 
-## Phase 5 — Polish & Combat (deferred)
-- [ ] Custom weapon types (Spear, Warhammer, Dagger)
-- [ ] Reach/speed stats
-- [ ] Dynamic textures showing wood core
-- [ ] Config / balance tuning
+## Phase 5 — Station GUI / Interaction Logic
+- [ ] Right-click lower block to insert mold + base item
+- [ ] Right-click upper block to insert fuel + material
+- [ ] Liquefaction timer (3-5s) -> molten fluid amount
+- [ ] Pour trigger (right-click spout or redstone) -> POURING true for 2s
+- [ ] Mismatched fluid/mold handling (clunk sound, no pour)
+- [ ] Cooling & extraction: retrieve coated item preserving enchantments/durability
+- [ ] Hopper support (feed top, extract bottom)
+- [ ] Commit + push
+
+## Phase 6 — Custom Piston Behavior
+- [ ] Implement `CastPistonBlock` extending PistonBlock with maxPushLimit + canPushObsidian
+- [ ] Implement `PistonHandlerMixin` for push cap + obsidian push
+- [ ] Sticky piston conversion via slimeball
+- [ ] Commit + push
+
+## Phase 7 — Rendering, Particles, Sounds
+- [ ] Implement `CastingStationRenderer` (BER): upper fluid quad, pouring stream quad, in-mold item render
+- [ ] Melting particles (smoke/flame) + sounds
+- [ ] Pouring particles (dripping lava) + sounds
+- [ ] Hardening particles (steam cloud) + sounds (anvil land + lava extinguish)
+- [ ] Commit + push
+
+## Phase 8 — Polish
+- [ ] Enchantment & durability transfer verification
+- [ ] Redstone automation testing
+- [ ] Config/balance tuning
 - [ ] Commit + push

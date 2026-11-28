@@ -78,7 +78,7 @@
 
 ---
 
-## 6. Development Milestones
+## 6. Development Milestones (Updated)
 
 1. **Phase 1: Core Items & Recipe Overrides**
    * Register custom coated weapon items and disable vanilla stone/iron/diamond weapon recipes.
@@ -88,3 +88,160 @@
    * Code the 4-slot `ScreenHandler`, draw the GUI texture, and implement JSON-based coating recipes so new tiers are easy to add.
 4. **Phase 4: Polish & Combat Feel**
    * Add custom weapon stats (reach/speed), particle effects, sounds, and dynamic textures showing wood cores beneath metal coatings.
+
+---
+
+# Update: Vertical Casting Station (from v2.md)
+
+# Feature Design Document: 2-Block Tall Vertical Casting Mold
+
+## 1. Overview
+
+* **Feature Name:** Vertical Casting Station (Crucible & Pouring Mold)
+
+* **Platform & Loader:** Minecraft Java Edition (1.21+), Fabric API
+
+* **Core Concept:** Replaces standard horizontal furnace GUIs with a tactile, 2-block tall vertical multi-block station. Players melt raw materials in the top crucible and physically pour the molten liquid down into specialized molds on the bottom block to coat wooden and lower-tier weapons, tools, and mechanical blocks like Pistons.
+
+## 2. Physical Structure & Multi-Block Layout
+
+* **Dimensions:** 1 block wide × 2 blocks tall × 1 block deep ($16 \times 32 \times 16$ pixels in Blockbench).
+
+* **Block State Properties:**
+
+  * `HALF`: `DoubleBlockHalf` (`UPPER` / `LOWER`)
+
+  * `FACING`: `Direction` (`NORTH`, `SOUTH`, `EAST`, `WEST`)
+
+  * `POURING`: `Boolean` (Tracks active liquid stream animation)
+
+  * `LIT`: `Boolean` (Controls firebox glow and light level 13)
+
+  * `MOLD_TYPE`: `Enum` (`WEAPON`, `MECHANICAL`, `NONE`)
+
+### Component Breakdown
+
+1. **Upper Block (The Smelting Crucible):**
+
+   * Houses the firebox, fuel intake, and open-top melting basin.
+
+   * Features a front-facing spout/valve aligned directly over the center of the lower block.
+
+   * Displays a rising dynamic fluid plane inside the crucible as solid ingots liquefy.
+
+2. **Lower Block (The Casting Basin):**
+
+   * Features a recessed stone/sand cavity that accepts swappable mold inserts (**Weapon Mold** for swords/tridents, **Mechanical Mold** for pistons/gears).
+
+   * Displays the 3D base item resting inside the basin before, during, and after coating.
+
+## 3. Gameplay & Pouring Workflow
+
+### Step-by-Step Player Interaction
+
+1. **Insert Mold & Base Item:** The player places the appropriate mold (Weapon or Mechanical) into the **Lower Block**, then right-clicks while holding a valid base item (e.g., Wooden Trident or Wooden Piston). The item visually snaps into the cavity.
+
+2. **Load Fuel & Metal:** The player interacts with the **Upper Block** (either via right-click insertion or a compact Crucible UI) to insert fuel (Coal, Blaze Powder, Lava Bucket) and raw material (Cobblestone, Iron Ingot, Gold Ingot, Diamond, Netherite).
+
+3. **Liquefaction Phase:**
+
+   * The crucible ignites (`LIT = true`), emitting smoke particles from the upper vents.
+
+   * Over $3\text{--}5\text{ seconds}$, the raw item melts into **Molten Fluid Units** (e.g., $1\text{ Ingot} = 144\text{ mB}$ of molten metal).
+
+4. **The Pour (Triggering the Coat):**
+
+   * Once enough molten fluid is ready and a valid base item sits in the lower mold, the player right-clicks the crucible spout (or applies a Redstone signal) to open the valve.
+
+   * `POURING` switches to `true` for $2\text{ seconds}$.
+
+5. **Cooling & Extraction:**
+
+   * A glowing stream of liquid metal pours from the upper spout into the lower basin, filling the mold around the item.
+
+   * Upon completion, steam particles burst from the lower block (`block.lava.extinguish`), the liquid hardens, and the player right-clicks the lower basin to retrieve their upgraded, coated item (preserving all existing enchantments and durability).
+
+## 4. Castable Item Progression: Pistons (Mechanical Mold)
+
+In addition to weapons and tridents, players can swap in a **Mechanical Mold** to cast tiered **Pistons**, replacing vanilla grid-crafted pistons with a progressive mechanical system.
+
+### Piston Progression Tiers
+
+| Tier | Piston Variant | Push Limit (Blocks) | Special Mechanic / Behavior | 
+| ----- | ----- | ----- | ----- | 
+| **0. Base** | **Wooden Piston** | $4$ blocks | Crafted on a Crafting Table (Planks + Cobblestone + Redstone). Slow extension; burns if placed next to lava. | 
+| **1. Stone-Clad** | **Stone-Clad Piston** | $8$ blocks | Reinforced stone head; resists explosion damage better than wood. | 
+| **2. Iron-Coated** | **Iron-Coated Piston** | $12$ blocks | Matches vanilla Minecraft Piston stats; standard push speed and push limit. | 
+| **3. Gold-Gilded** | **Gold-Gilded Piston** | $12$ blocks | **Hyper-Speed:** Extends and retracts twice as fast ($1$ game tick instead of $2$) for high-speed redstone contraptions. | 
+| **4. Diamond-Infused** | **Diamond-Infused Piston** | $24$ blocks | Doubles the vanilla push limit; capable of moving heavy multi-block walls or large slime-block flying machines. | 
+| **5. Netherite-Forged** | **Netherite-Forged Piston** | $32$ blocks | Can push **Obsidian** and **Crying Obsidian** (normally immovable); immune to lava and TNT. | 
+
+* **Sticky Piston Conversion:** Right-clicking any cast piston with a **Slimeball** (or combining in a crafting grid) coats the piston head into its Sticky variant while retaining its tier push limit and perks.
+
+## 5. Visuals, Audio & Rendering (`BlockEntityRenderer`)
+
+### Custom Dynamic Rendering
+
+Because the station displays live items, rising liquid, and a falling pour stream, it uses a custom `BlockEntityRenderer` (`CastingStationRenderer.java`) attached to the lower `BlockEntity`:
+
+* **Upper Fluid Quad:** Renders a tinted molten texture inside the upper basin whose Y-height scales with `moltenAmount / maxMoltenCapacity`.
+
+* **Pouring Stream Quad:** When `isPouring == true`, renders a vertical animated flowing fluid column stretching from the upper spout ($Y = 1.25$) down into the lower mold ($Y = 0.35$).
+
+* **In-Mold Item Render:** Uses Minecraft's `ItemRenderer` to render the stored weapon or piston block inside the lower basin, smoothly transitioning from the base texture to the newly coated texture as the pour completes.
+
+### Particles & Sound Effects
+
+* **Melting:** `ParticleTypes.SMOKE` and `ParticleTypes.FLAME` around the upper firebox; subtle `block.lava.pop` sounds.
+
+* **Pouring:** `ParticleTypes.DRIPPING_LAVA` / custom molten sparks splashing inside the lower mold; continuous `item.bucket.empty_lava` audio.
+
+* **Hardening:** Burst of `ParticleTypes.CLOUD` (steam) + crisp anvil/quench sound (`block.anvil.land` pitched up + `block.lava.extinguish`).
+
+## 6. Technical Architecture (Fabric 1.21+)
+
+### Core Classes
+
+* `CastingStationBlock.java`:
+
+  * Overrides `getPlacementState()` and `onPlaced()` to verify space above and place both `LOWER` and `UPPER` blocks simultaneously.
+
+  * Overrides `onBreak()` so breaking either half destroys both blocks cleanly and drops inventory contents.
+
+  * Delegates `onUse()` interactions on *either* half to the single `CastingStationBlockEntity` located at the `LOWER` block's `BlockPos`.
+
+* `CastingStationBlockEntity.java`:
+
+  * Stored exclusively on the `LOWER` block to avoid duplicate data.
+
+  * Tracks: `ItemStack moldSlot`, `ItemStack baseItemSlot`, `ItemStack materialSlot`, `ItemStack fuelSlot`, `int meltProgress`, `int pourProgress`, `int moltenFluidAmount`, and `Identifier moltenFluidType`.
+
+  * Syncs state to clients via `toUpdateTag()` and `BlockEntityUpdateS2CPacket` so the `BlockEntityRenderer` renders fluid levels and pouring streams accurately in multiplayer.
+
+* `CastingRecipe.java`:
+
+  * Data-driven JSON recipe format (`data/yourmod/recipe/casting/*.json`) defining:
+
+    * `required_mold`: Required mold insert (`weapon_mold` or `mechanical_mold`)
+
+    * `base_item`: Input item (e.g., `minecraft:wooden_trident` or `yourmod:wooden_piston`)
+
+    * `molten_material`: Required molten fluid type & amount (e.g., $144\text{ mB}$ of `molten_iron`)
+
+    * `min_heat_tier`: Minimum fuel heat required ($1$ = Coal, $2$ = Blaze, $3$ = Lava)
+
+    * `result`: Output coated item (e.g., `yourmod:iron_coated_trident` or `yourmod:iron_coated_piston`)
+
+* `CastPistonBlock.java` & `PistonHandlerMixin.java`:
+
+  * `CastPistonBlock` extends vanilla `PistonBlock` with custom `maxPushLimit` and `canPushObsidian` properties.
+
+  * `PistonHandlerMixin` injects into `PistonHandler#calculatePush` and `PistonBlock#isMovable` to replace the hardcoded $12$-block push cap with the piston tier's custom limit and permit pushing obsidian at the Netherite tier.
+
+## 7. Edge Cases & Polish Rules
+
+* **Redstone Automation:** Powering the upper block triggers the pour automatically; Hoppers can feed fuel/ingots into the top block and extract finished items from the bottom block.
+
+* **Mismatched Fluid or Mold:** If the upper crucible contains Molten Gold, but the lower basin holds a Wooden Piston (which requires Stone first) or has the wrong mold installed, the valve refuses to pour and emits a dull clunk sound.
+
+* **Enchantment & Durability Transfer:** When `result` is crafted, all `DataComponentTypes` (`ENCHANTMENTS`, `CUSTOM_NAME`, `DAMAGE`) are copied directly from `base_item` onto the new coated item.
