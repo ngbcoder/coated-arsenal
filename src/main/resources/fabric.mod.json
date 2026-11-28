@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "weaponsreworked",
+	"version": "${version}",
+	"name": "Coated Arsenal",
+	"description": "Replaces traditional tiered weapon crafting. Every weapon starts as a wooden base and is upgraded by melting raw materials in a 2-wide Casting Foundry.",
+	"authors": [
+		"Nolan Bragan"
+	],
+	"contact": {
+		"homepage": "https://github.com/ngbcoder/coated-arsenal",
+		"sources": "https://github.com/ngbcoder/coated-arsenal"
+	},
+	"license": "MIT",
+	"icon": "assets/weaponsreworked/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.hoid.weaponsreworked.CoatedArsenalMod"
+		],
+		"client": [
+			"com.hoid.weaponsreworked.client.CoatedArsenalModClient"
+		]
+	},
+	"mixins": [
+		"weaponsreworked.mixins.json",
+		{
+			"config": "weaponsreworked.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
