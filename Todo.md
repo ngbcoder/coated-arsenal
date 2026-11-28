@@ -82,6 +82,7 @@
 - [x] Commit + push
 
 ## Phase 7 — Rendering, Particles, Sounds
+- [x] Implement floating name-tag GUI above mold (melt/extract status)
 - [ ] Implement `CastingStationRenderer` (BER): upper fluid quad, pouring stream quad, in-mold item render
 - [ ] Melting particles (smoke/flame) + sounds
 - [ ] Pouring particles (dripping lava) + sounds
