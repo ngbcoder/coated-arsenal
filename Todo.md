@@ -40,16 +40,16 @@
 - [x] Commit + push
 
 ## Phase 3 — Vertical Casting Station Block (2-tall)
-- [ ] Implement `CastingStationBlock` (UPPER/LOWER DoubleBlockHalf, FACING, POURING, LIT, MOLD_TYPE)
-- [ ] Override `getPlacementState` / `onPlaced` to place both halves
-- [ ] Override `onBreak` to destroy both halves and drop inventory
-- [ ] Delegate interactions on either half to LOWER block entity
-- [ ] Implement `CastingStationBlockEntity` (stored on LOWER; moldSlot, baseItemSlot, materialSlot, fuelSlot, meltProgress, pourProgress, moltenFluidAmount, moltenFluidType)
-- [ ] NBT save/load for block entity
-- [ ] Sync state to clients (toUpdateTag / BlockEntityUpdateS2CPacket)
-- [ ] Add LIT light level 13
-- [ ] Register block + block entity + BlockItem
-- [ ] Commit + push
+- [x] Implement `CastingStationBlock` (UPPER/LOWER DoubleBlockHalf, FACING, POURING, LIT, MOLD_TYPE)
+- [x] Override `getPlacementState` / `setPlacedBy` to place both halves
+- [x] Override `playerWillDestroy` to destroy both halves
+- [x] Delegate interactions on either half to LOWER block entity
+- [x] Implement `CastingStationBlockEntity` (stored on LOWER; 4 slots, melt/pour progress, molten fluid)
+- [x] NBT save/load for block entity
+- [x] Sync state to clients (getUpdateTag / getUpdatePacket)
+- [x] Add LIT light level 13
+- [x] Register block + block entity + BlockItem
+- [ ] Commit + push (phase 3)
 
 ## Phase 4 — Molds & Base Items
 - [ ] Register `weapon_mold` item

@@ -1,0 +1,8 @@
+{
+  "multipart": [
+    { "when": { "facing": "north" }, "apply": { "model": "weaponsreworked:block/casting_station", "y": 0 } },
+    { "when": { "facing": "east" }, "apply": { "model": "weaponsreworked:block/casting_station", "y": 90 } },
+    { "when": { "facing": "south" }, "apply": { "model": "weaponsreworked:block/casting_station", "y": 180 } },
+    { "when": { "facing": "west" }, "apply": { "model": "weaponsreworked:block/casting_station", "y": 270 } }
+  ]
+}

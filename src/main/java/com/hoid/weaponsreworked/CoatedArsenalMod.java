@@ -22,6 +22,8 @@ public class CoatedArsenalMod implements ModInitializer {
 
 		com.hoid.weaponsreworked.item.ModItems.initialize();
 		com.hoid.weaponsreworked.recipe.ModRecipes.initialize();
+		com.hoid.weaponsreworked.block.ModBlocks.initialize();
+		com.hoid.weaponsreworked.block.entity.ModBlockEntities.initialize();
 		LOGGER.info("Coated Arsenal initializing!");
 	}
 
