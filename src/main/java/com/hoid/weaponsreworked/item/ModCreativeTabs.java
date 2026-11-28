@@ -26,6 +26,11 @@ public class ModCreativeTabs {
 				output.accept(ModItems.WEAPON_MOLD);
 				output.accept(ModItems.MECHANICAL_MOLD);
 				output.accept(ModBlocks.CASTING_STATION);
+				output.accept(ModBlocks.STONE_CLAD_PISTON);
+				output.accept(ModBlocks.IRON_COATED_PISTON);
+				output.accept(ModBlocks.GOLD_GILDED_PISTON);
+				output.accept(ModBlocks.DIAMOND_INFUSED_PISTON);
+				output.accept(ModBlocks.NETHERITE_FORGED_PISTON);
 			})
 			.build();
 

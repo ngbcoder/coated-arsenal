@@ -12,5 +12,10 @@
   "item.weaponsreworked.diamond_infused_trident": "Diamond-Infused Trident",
   "item.weaponsreworked.netherite_forged_trident": "Netherite-Forged Trident",
   "itemGroup.weaponsreworked": "Coated Arsenal",
-  "block.weaponsreworked.casting_station": "Casting Station"
+  "block.weaponsreworked.casting_station": "Casting Station",
+  "block.weaponsreworked.stone_clad_piston": "Stone-Clad Piston",
+  "block.weaponsreworked.iron_coated_piston": "Iron-Coated Piston",
+  "block.weaponsreworked.gold_gilded_piston": "Gold-Gilded Piston",
+  "block.weaponsreworked.diamond_infused_piston": "Diamond-Infused Piston",
+  "block.weaponsreworked.netherite_forged_piston": "Netherite-Forged Piston"
 }
