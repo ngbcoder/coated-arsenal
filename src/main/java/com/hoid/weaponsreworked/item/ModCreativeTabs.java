@@ -34,6 +34,11 @@ public class ModCreativeTabs {
 				output.accept(ModBlocks.GOLD_GILDED_PISTON);
 				output.accept(ModBlocks.DIAMOND_INFUSED_PISTON);
 				output.accept(ModBlocks.NETHERITE_FORGED_PISTON);
+				output.accept(ModBlocks.STONE_CLAD_STICKY_PISTON);
+				output.accept(ModBlocks.IRON_COATED_STICKY_PISTON);
+				output.accept(ModBlocks.GOLD_GILDED_STICKY_PISTON);
+				output.accept(ModBlocks.DIAMOND_INFUSED_STICKY_PISTON);
+				output.accept(ModBlocks.NETHERITE_FORGED_STICKY_PISTON);
 			})
 			.build();
 
