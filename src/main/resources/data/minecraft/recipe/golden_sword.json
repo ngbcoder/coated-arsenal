@@ -1,11 +1,10 @@
 {
-  "fabric:load_conditions": [{"condition": "fabric:false"}],
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
-  "pattern": [" # ", " # ", " | "],
+  "pattern": ["###","# #"," | "],
   "key": {
-    "#": "minecraft:stone",
-    "|": "minecraft:stick"
+    "#": "minecraft:barrier",
+    "|": "minecraft:barrier"
   },
   "result": {
     "id": "minecraft:golden_sword"
