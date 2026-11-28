@@ -14,7 +14,7 @@
 - [x] Create client class `com.hoid.weaponsreworked.client.CoatedArsenalModClient`
 - [x] Create mixin configs (`weaponsreworked.mixins.json`, `weaponsreworked.client.mixins.json`)
 - [x] Verify `./gradlew build` succeeds (Java 25)
-- [ ] Initial commit + push
+- [x] Initial commit + push
 
 ## Phase 1 — Core Items & Recipe Overrides (Sword only)
 - [ ] Create `ModItems` registration class
