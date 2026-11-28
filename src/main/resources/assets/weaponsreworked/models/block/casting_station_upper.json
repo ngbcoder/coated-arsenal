@@ -1,0 +1,130 @@
+{
+  "credit": "Vertical Casting Station - Upper Crucible",
+  "parent": "block/block",
+  "textures": {
+    "frame": "minecraft:block/polished_deepslate",
+    "crucible": "minecraft:block/nether_bricks",
+    "firebox": "minecraft:block/blast_furnace_front",
+    "spout": "minecraft:block/anvil",
+    "particle": "minecraft:block/polished_deepslate"
+  },
+  "elements": [
+    {
+      "name": "support_leg_nw",
+      "from": [0, 0, 0],
+      "to": [2, 16, 2],
+      "faces": {
+        "north": {"uv": [14, 0, 16, 16], "texture": "#frame", "cullface": "north"},
+        "east": {"uv": [14, 0, 16, 16], "texture": "#frame"},
+        "south": {"uv": [0, 0, 2, 16], "texture": "#frame"},
+        "west": {"uv": [0, 0, 2, 16], "texture": "#frame", "cullface": "west"},
+        "up": {"uv": [0, 0, 2, 2], "texture": "#frame", "cullface": "up"},
+        "down": {"uv": [0, 14, 2, 16], "texture": "#frame", "cullface": "down"}
+      }
+    },
+    {
+      "name": "support_leg_ne",
+      "from": [14, 0, 0],
+      "to": [16, 16, 2],
+      "faces": {
+        "north": {"uv": [0, 0, 2, 16], "texture": "#frame", "cullface": "north"},
+        "east": {"uv": [14, 0, 16, 16], "texture": "#frame", "cullface": "east"},
+        "south": {"uv": [14, 0, 16, 16], "texture": "#frame"},
+        "west": {"uv": [0, 0, 2, 16], "texture": "#frame"},
+        "up": {"uv": [14, 0, 16, 2], "texture": "#frame", "cullface": "up"},
+        "down": {"uv": [14, 14, 16, 16], "texture": "#frame", "cullface": "down"}
+      }
+    },
+    {
+      "name": "support_leg_sw",
+      "from": [0, 0, 14],
+      "to": [2, 16, 16],
+      "faces": {
+        "north": {"uv": [14, 0, 16, 16], "texture": "#frame"},
+        "east": {"uv": [0, 0, 2, 16], "texture": "#frame"},
+        "south": {"uv": [0, 0, 2, 16], "texture": "#frame", "cullface": "south"},
+        "west": {"uv": [14, 0, 16, 16], "texture": "#frame", "cullface": "west"},
+        "up": {"uv": [0, 14, 2, 16], "texture": "#frame", "cullface": "up"},
+        "down": {"uv": [0, 0, 2, 2], "texture": "#frame", "cullface": "down"}
+      }
+    },
+    {
+      "name": "support_leg_se",
+      "from": [14, 0, 14],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": {"uv": [0, 0, 2, 16], "texture": "#frame"},
+        "east": {"uv": [0, 0, 2, 16], "texture": "#frame", "cullface": "east"},
+        "south": {"uv": [14, 0, 16, 16], "texture": "#frame", "cullface": "south"},
+        "west": {"uv": [14, 0, 16, 16], "texture": "#frame"},
+        "up": {"uv": [14, 14, 16, 16], "texture": "#frame", "cullface": "up"},
+        "down": {"uv": [14, 0, 16, 2], "texture": "#frame", "cullface": "down"}
+      }
+    },
+    {
+      "name": "firebox_chamber",
+      "from": [2, 5, 2],
+      "to": [14, 9, 14],
+      "faces": {
+        "north": {"uv": [2, 10, 14, 14], "texture": "#firebox"},
+        "east": {"uv": [2, 7, 14, 11], "texture": "#crucible"},
+        "south": {"uv": [2, 7, 14, 11], "texture": "#crucible"},
+        "west": {"uv": [2, 7, 14, 11], "texture": "#crucible"},
+        "up": {"uv": [2, 2, 14, 14], "texture": "#crucible"},
+        "down": {"uv": [2, 2, 14, 14], "texture": "#frame"}
+      }
+    },
+    {
+      "name": "pouring_spout",
+      "from": [6, 3.5, 6],
+      "to": [10, 5, 10],
+      "faces": {
+        "north": {"uv": [6, 6, 10, 8], "texture": "#spout"},
+        "east": {"uv": [6, 6, 10, 8], "texture": "#spout"},
+        "south": {"uv": [6, 6, 10, 8], "texture": "#spout"},
+        "west": {"uv": [6, 6, 10, 8], "texture": "#spout"},
+        "down": {"uv": [6, 6, 10, 10], "texture": "#spout"}
+      }
+    },
+    {
+      "name": "crucible_wall_north",
+      "from": [2, 9, 1],
+      "to": [14, 15, 3],
+      "faces": {
+        "north": {"uv": [2, 1, 14, 7], "texture": "#crucible"},
+        "south": {"uv": [2, 1, 14, 7], "texture": "#crucible"},
+        "up": {"uv": [2, 1, 14, 3], "texture": "#spout"}
+      }
+    },
+    {
+      "name": "crucible_wall_south",
+      "from": [2, 9, 13],
+      "to": [14, 15, 15],
+      "faces": {
+        "north": {"uv": [2, 1, 14, 7], "texture": "#crucible"},
+        "south": {"uv": [2, 1, 14, 7], "texture": "#crucible"},
+        "up": {"uv": [2, 13, 14, 15], "texture": "#spout"}
+      }
+    },
+    {
+      "name": "crucible_wall_west",
+      "from": [1, 9, 3],
+      "to": [3, 15, 13],
+      "faces": {
+        "east": {"uv": [3, 1, 13, 7], "texture": "#crucible"},
+        "west": {"uv": [3, 1, 13, 7], "texture": "#crucible"},
+        "up": {"uv": [1, 3, 3, 13], "texture": "#spout"}
+      }
+    },
+    {
+      "name": "crucible_wall_east",
+      "from": [13, 9, 3],
+      "to": [15, 15, 13],
+      "faces": {
+        "east": {"uv": [3, 1, 13, 7], "texture": "#crucible"},
+        "west": {"uv": [3, 1, 13, 7], "texture": "#crucible"},
+        "up": {"uv": [13, 3, 15, 13], "texture": "#spout"}
+      }
+    }
+  ]
+}

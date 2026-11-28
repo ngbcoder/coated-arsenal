@@ -1,0 +1,125 @@
+{
+  "credit": "Vertical Casting Station - Lower Basin",
+  "parent": "block/block",
+  "textures": {
+    "frame": "minecraft:block/polished_deepslate",
+    "basin": "minecraft:block/smooth_stone",
+    "pedestal": "minecraft:block/chiseled_deepslate",
+    "particle": "minecraft:block/polished_deepslate"
+  },
+  "elements": [
+    {
+      "name": "base_slab",
+      "from": [0, 0, 0],
+      "to": [16, 4, 16],
+      "faces": {
+        "north": {"uv": [0, 12, 16, 16], "texture": "#frame", "cullface": "north"},
+        "east": {"uv": [0, 12, 16, 16], "texture": "#frame", "cullface": "east"},
+        "south": {"uv": [0, 12, 16, 16], "texture": "#frame", "cullface": "south"},
+        "west": {"uv": [0, 12, 16, 16], "texture": "#frame", "cullface": "west"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#basin"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#frame", "cullface": "down"}
+      }
+    },
+    {
+      "name": "pillar_nw",
+      "from": [0, 4, 0],
+      "to": [2, 16, 2],
+      "faces": {
+        "north": {"uv": [14, 0, 16, 12], "texture": "#frame", "cullface": "north"},
+        "east": {"uv": [14, 0, 16, 12], "texture": "#frame"},
+        "south": {"uv": [0, 0, 2, 12], "texture": "#frame"},
+        "west": {"uv": [0, 0, 2, 12], "texture": "#frame", "cullface": "west"},
+        "up": {"uv": [0, 0, 2, 2], "texture": "#frame", "cullface": "up"}
+      }
+    },
+    {
+      "name": "pillar_ne",
+      "from": [14, 4, 0],
+      "to": [16, 16, 2],
+      "faces": {
+        "north": {"uv": [0, 0, 2, 12], "texture": "#frame", "cullface": "north"},
+        "east": {"uv": [14, 0, 16, 12], "texture": "#frame", "cullface": "east"},
+        "south": {"uv": [14, 0, 16, 12], "texture": "#frame"},
+        "west": {"uv": [0, 0, 2, 12], "texture": "#frame"},
+        "up": {"uv": [14, 0, 16, 2], "texture": "#frame", "cullface": "up"}
+      }
+    },
+    {
+      "name": "pillar_sw",
+      "from": [0, 4, 14],
+      "to": [2, 16, 16],
+      "faces": {
+        "north": {"uv": [14, 0, 16, 12], "texture": "#frame"},
+        "east": {"uv": [0, 0, 2, 12], "texture": "#frame"},
+        "south": {"uv": [0, 0, 2, 12], "texture": "#frame", "cullface": "south"},
+        "west": {"uv": [14, 0, 16, 12], "texture": "#frame", "cullface": "west"},
+        "up": {"uv": [0, 14, 2, 16], "texture": "#frame", "cullface": "up"}
+      }
+    },
+    {
+      "name": "pillar_se",
+      "from": [14, 4, 14],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": {"uv": [0, 0, 2, 12], "texture": "#frame"},
+        "east": {"uv": [0, 0, 2, 12], "texture": "#frame", "cullface": "east"},
+        "south": {"uv": [14, 0, 16, 12], "texture": "#frame", "cullface": "south"},
+        "west": {"uv": [14, 0, 16, 12], "texture": "#frame"},
+        "up": {"uv": [14, 14, 16, 16], "texture": "#frame", "cullface": "up"}
+      }
+    },
+    {
+      "name": "basin_rim_north",
+      "from": [2, 4, 1],
+      "to": [14, 7, 3],
+      "faces": {
+        "north": {"uv": [2, 9, 14, 12], "texture": "#basin"},
+        "south": {"uv": [2, 9, 14, 12], "texture": "#basin"},
+        "up": {"uv": [2, 1, 14, 3], "texture": "#basin"}
+      }
+    },
+    {
+      "name": "basin_rim_south",
+      "from": [2, 4, 13],
+      "to": [14, 7, 15],
+      "faces": {
+        "north": {"uv": [2, 9, 14, 12], "texture": "#basin"},
+        "south": {"uv": [2, 9, 14, 12], "texture": "#basin"},
+        "up": {"uv": [2, 13, 14, 15], "texture": "#basin"}
+      }
+    },
+    {
+      "name": "basin_rim_west",
+      "from": [1, 4, 3],
+      "to": [3, 7, 13],
+      "faces": {
+        "east": {"uv": [3, 9, 13, 12], "texture": "#basin"},
+        "west": {"uv": [3, 9, 13, 12], "texture": "#basin"},
+        "up": {"uv": [1, 3, 3, 13], "texture": "#basin"}
+      }
+    },
+    {
+      "name": "basin_rim_east",
+      "from": [13, 4, 3],
+      "to": [15, 7, 13],
+      "faces": {
+        "east": {"uv": [3, 9, 13, 12], "texture": "#basin"},
+        "west": {"uv": [3, 9, 13, 12], "texture": "#basin"},
+        "up": {"uv": [13, 3, 15, 13], "texture": "#basin"}
+      }
+    },
+    {
+      "name": "mold_pedestal",
+      "from": [4, 4, 4],
+      "to": [12, 5.6, 12],
+      "faces": {
+        "north": {"uv": [4, 10, 12, 12], "texture": "#pedestal"},
+        "east": {"uv": [4, 10, 12, 12], "texture": "#pedestal"},
+        "south": {"uv": [4, 10, 12, 12], "texture": "#pedestal"},
+        "west": {"uv": [4, 10, 12, 12], "texture": "#pedestal"},
+        "up": {"uv": [4, 4, 12, 12], "texture": "#pedestal"}
+      }
+    }
+  ]
+}
