@@ -3,8 +3,7 @@
 	"package": "com.hoid.weaponsreworked.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"ExampleMixin",
-		"PistonPushLimitMixin"
+		"ExampleMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
