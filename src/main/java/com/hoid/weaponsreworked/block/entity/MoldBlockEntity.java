@@ -40,6 +40,10 @@ public class MoldBlockEntity extends BlockEntity implements Container {
 	private boolean pouring = false;
 	private boolean readyToExtract = false;
 
+	public boolean isMoltenReady() { return moltenReady; }
+	public int getMeltProgress() { return meltProgress; }
+	public boolean isReadyToExtract() { return readyToExtract; }
+
 	private static final int MELT_TIME = 60;
 	private static final int POUR_TIME = 40;
 
