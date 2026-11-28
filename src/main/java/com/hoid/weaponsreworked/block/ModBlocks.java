@@ -31,7 +31,7 @@ public class ModBlocks {
 
 	public static final MelterBlock MELTER = new MelterBlock(BlockBehaviour.Properties.of().strength(3.5f).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, com.hoid.weaponsreworked.CoatedArsenalMod.id("melter"))));
 	public static final MoldBlock MOLD = new MoldBlock(BlockBehaviour.Properties.of().strength(3.5f).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, com.hoid.weaponsreworked.CoatedArsenalMod.id("mold"))));
-	public static final PipeBlock PIPE = new PipeBlock(BlockBehaviour.Properties.of().strength(2.0f).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, com.hoid.weaponsreworked.CoatedArsenalMod.id("pipe"))));
+	public static final PipeBlock PIPE = new PipeBlock(BlockBehaviour.Properties.of().strength(2.0f).noOcclusion().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, com.hoid.weaponsreworked.CoatedArsenalMod.id("pipe"))));
 
 	public static void initialize() {
 		net.minecraft.core.Registry.register(BuiltInRegistries.BLOCK, CoatedArsenalMod.id("casting_station"), CASTING_STATION);
