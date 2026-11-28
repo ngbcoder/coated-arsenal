@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "weaponsreworked:block/mold" },
+    "facing=east": { "model": "weaponsreworked:block/mold", "y": 90 },
+    "facing=south": { "model": "weaponsreworked:block/mold", "y": 180 },
+    "facing=west": { "model": "weaponsreworked:block/mold", "y": 270 }
+  }
+}

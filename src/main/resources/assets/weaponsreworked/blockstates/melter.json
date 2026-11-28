@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "weaponsreworked:block/melter" },
+    "facing=east": { "model": "weaponsreworked:block/melter", "y": 90 },
+    "facing=south": { "model": "weaponsreworked:block/melter", "y": 180 },
+    "facing=west": { "model": "weaponsreworked:block/melter", "y": 270 }
+  }
+}

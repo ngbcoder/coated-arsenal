@@ -17,5 +17,8 @@
   "block.weaponsreworked.iron_coated_piston": "Iron-Coated Piston",
   "block.weaponsreworked.gold_gilded_piston": "Gold-Gilded Piston",
   "block.weaponsreworked.diamond_infused_piston": "Diamond-Infused Piston",
-  "block.weaponsreworked.netherite_forged_piston": "Netherite-Forged Piston"
+  "block.weaponsreworked.netherite_forged_piston": "Netherite-Forged Piston",
+  "block.weaponsreworked.melter": "Melter",
+  "block.weaponsreworked.mold": "Mold",
+  "block.weaponsreworked.pipe": "Pipe"
 }
