@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 
-public class CastingStationRenderer implements BlockEntityRenderer<MoldBlockEntity, CastingStationRenderer.State> {
+public class CastingStationRenderer implements BlockEntityRenderer<com.hoid.weaponsreworked.block.entity.MoldBlockEntity, CastingStationRenderer.State> {
 
 	public static class State extends BlockEntityRenderState {
 		public Component text = Component.empty();
@@ -25,14 +25,17 @@ public class CastingStationRenderer implements BlockEntityRenderer<MoldBlockEnti
 	}
 
 	@Override
-	public void extractRenderState(MoldBlockEntity be, State state, float partialTick, Vec3 cameraPos, net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay crumbling) {
+	public void extractRenderState(com.hoid.weaponsreworked.block.entity.MoldBlockEntity be, State state, float partialTick, Vec3 cameraPos, net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay crumbling) {
 		BlockEntityRenderState.extractBase(be, state, crumbling);
-		if (be.isMoltenReady()) {
+		boolean moltenReady = be.isMoltenReady();
+		int meltProgress = be.getMeltProgress();
+		boolean readyToExtract = be.isReadyToExtract();
+		if (moltenReady) {
 			state.text = Component.literal("Molten ready - right click to pour");
-		} else if (be.getMeltProgress() > 0) {
-			int pct = (int) ((be.getMeltProgress() / 60.0f) * 100);
+		} else if (meltProgress > 0) {
+			int pct = (int) ((meltProgress / 60.0f) * 100);
 			state.text = Component.literal("Melting... " + pct + "%");
-		} else if (be.isReadyToExtract()) {
+		} else if (readyToExtract) {
 			state.text = Component.literal("Ready - right click to extract");
 		} else {
 			state.text = Component.literal("Casting Station");

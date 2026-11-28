@@ -32,20 +32,36 @@ public class MelterBlock extends HorizontalDirectionalBlock {
 		return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
 	}
 
-	// Find the mold block entity below, traversing pipes.
+	// Find the mold/station block entity reachable through pipes (gravity + routing).
 	private BlockEntity findMoldBE(Level level, BlockPos pos) {
-		BlockPos cur = pos.below();
+		java.util.Set<BlockPos> visited = new java.util.HashSet<>();
+		java.util.Queue<BlockPos> queue = new java.util.LinkedList<>();
+		queue.add(pos);
+		visited.add(pos);
 		int guard = 0;
-		while (guard++ < 16) {
-			BlockState st = level.getBlockState(cur);
-			if (st.getBlock() instanceof MoldBlock) {
-				return level.getBlockEntity(cur);
+		while (!queue.isEmpty() && guard++ < 64) {
+			BlockPos cur = queue.poll();
+			for (Direction d : Direction.values()) {
+				BlockPos next = cur.relative(d);
+				if (visited.contains(next)) continue;
+				visited.add(next);
+				BlockState st = level.getBlockState(next);
+				Block b = st.getBlock();
+				if (b instanceof MoldBlock) {
+					BlockEntity be = level.getBlockEntity(next);
+					if (be != null) return be;
+				}
+				if (b instanceof com.hoid.weaponsreworked.block.CastingStationBlock) {
+					// BE is on the lower half
+					BlockPos bePos = (st.getValue(com.hoid.weaponsreworked.block.CastingStationBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER)
+							? next.below() : next;
+					BlockEntity be = level.getBlockEntity(bePos);
+					if (be != null) return be;
+				}
+				if (b instanceof PipeBlock) {
+					queue.add(next);
+				}
 			}
-			if (st.getBlock() instanceof PipeBlock) {
-				cur = cur.below();
-				continue;
-			}
-			return null;
 		}
 		return null;
 	}
@@ -56,6 +72,9 @@ public class MelterBlock extends HorizontalDirectionalBlock {
 		if (be instanceof MoldBlockEntity mbe) {
 			return mbe.useItemOn(player, hand, stack);
 		}
+		if (be instanceof com.hoid.weaponsreworked.block.entity.CastingStationBlockEntity csbe) {
+			return csbe.useItemOn(player, hand, stack);
+		}
 		return InteractionResult.PASS;
 	}
 
@@ -64,6 +83,9 @@ public class MelterBlock extends HorizontalDirectionalBlock {
 		BlockEntity be = findMoldBE(level, pos);
 		if (be instanceof MoldBlockEntity mbe) {
 			return mbe.useWithoutItem(player);
+		}
+		if (be instanceof com.hoid.weaponsreworked.block.entity.CastingStationBlockEntity csbe) {
+			return csbe.useWithoutItem(player);
 		}
 		return InteractionResult.PASS;
 	}
