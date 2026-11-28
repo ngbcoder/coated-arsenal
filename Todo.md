@@ -39,7 +39,7 @@
 - [ ] Add mold item requirements (weapon_mold, mechanical_mold)
 - [x] Commit + push
 
-## Phase 3 — Vertical Casting Station Block (2-tall)
+## Phase 3 — Vertical Casting Station Block (2-tall) [DEPRECATED in favor of pipe system]
 - [x] Implement `CastingStationBlock` (UPPER/LOWER DoubleBlockHalf, FACING, POURING, LIT, MOLD_TYPE)
 - [x] Override `getPlacementState` / `setPlacedBy` to place both halves
 - [x] Override `playerWillDestroy` to destroy both halves
@@ -91,4 +91,14 @@
 - [ ] Enchantment & durability transfer verification
 - [ ] Redstone automation testing
 - [ ] Config/balance tuning
+- [ ] Commit + push
+
+## Phase 9 — Pipe-Based Casting System (new)
+- [x] Add Melter, Mold, Pipe blocks
+- [x] Melter delegates to Mold BE through pipes (gravity flow)
+- [x] MoldBlockEntity reuses casting logic
+- [x] MOLD_TYPE syncs with inserted mold
+- [ ] Add dedicated models for Melter/Pipe/Mold (currently iron_block placeholders)
+- [ ] Redstone trigger for pour
+- [ ] Hopper support
 - [ ] Commit + push
