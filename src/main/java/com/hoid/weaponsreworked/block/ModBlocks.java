@@ -25,7 +25,7 @@ public class ModBlocks {
 		net.minecraft.core.Registry.register(
 				BuiltInRegistries.ITEM,
 				CoatedArsenalMod.id("casting_station"),
-				new BlockItem(CASTING_STATION, new Item.Properties())
+				new BlockItem(CASTING_STATION, new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, CoatedArsenalMod.id("casting_station"))))
 		);
 	}
 }
