@@ -12,6 +12,7 @@ public class ModBlocks {
 			BlockBehaviour.Properties.of()
 					.setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, com.hoid.weaponsreworked.CoatedArsenalMod.id("casting_station")))
 					.strength(3.5f)
+					.noOcclusion()
 					.lightLevel(state -> state.getValue(CastingStationBlock.LIT) ? 13 : 0)
 	);
 
@@ -29,8 +30,8 @@ public class ModBlocks {
 	public static final CastPistonBlock DIAMOND_INFUSED_STICKY_PISTON = new CastPistonBlock(true, 24, false, BlockBehaviour.Properties.of().strength(1.5f).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, com.hoid.weaponsreworked.CoatedArsenalMod.id("diamond_infused_sticky_piston"))));
 	public static final CastPistonBlock NETHERITE_FORGED_STICKY_PISTON = new CastPistonBlock(true, 32, true, BlockBehaviour.Properties.of().strength(1.5f).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, com.hoid.weaponsreworked.CoatedArsenalMod.id("netherite_forged_sticky_piston"))));
 
-	public static final MelterBlock MELTER = new MelterBlock(BlockBehaviour.Properties.of().strength(3.5f).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, com.hoid.weaponsreworked.CoatedArsenalMod.id("melter"))));
-	public static final MoldBlock MOLD = new MoldBlock(BlockBehaviour.Properties.of().strength(3.5f).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, com.hoid.weaponsreworked.CoatedArsenalMod.id("mold"))));
+	public static final MelterBlock MELTER = new MelterBlock(BlockBehaviour.Properties.of().strength(3.5f).noOcclusion().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, com.hoid.weaponsreworked.CoatedArsenalMod.id("melter"))));
+	public static final MoldBlock MOLD = new MoldBlock(BlockBehaviour.Properties.of().strength(3.5f).noOcclusion().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, com.hoid.weaponsreworked.CoatedArsenalMod.id("mold"))));
 	public static final PipeBlock PIPE = new PipeBlock(BlockBehaviour.Properties.of().strength(2.0f).noOcclusion().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, com.hoid.weaponsreworked.CoatedArsenalMod.id("pipe"))));
 
 	public static void initialize() {

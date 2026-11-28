@@ -189,4 +189,40 @@
       }
     },
     {
-      "name": "corner_pin_
+      "name": "corner_pin_ne",
+      "from": [10.75, 7.2, 4.25],
+      "to": [11.75, 7.7, 5.25],
+      "faces": {
+        "north": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "east": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "south": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "west": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "up": {"uv": [0, 0, 1, 1], "texture": "#pin"}
+      }
+    },
+    {
+      "name": "corner_pin_sw",
+      "from": [4.25, 7.2, 10.75],
+      "to": [5.25, 7.7, 11.75],
+      "faces": {
+        "north": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "east": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "south": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "west": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "up": {"uv": [0, 0, 1, 1], "texture": "#pin"}
+      }
+    },
+    {
+      "name": "corner_pin_se",
+      "from": [10.75, 7.2, 10.75],
+      "to": [11.75, 7.7, 11.75],
+      "faces": {
+        "north": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "east": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "south": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "west": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "up": {"uv": [0, 0, 1, 1], "texture": "#pin"}
+      }
+    }
+  ]
+}
