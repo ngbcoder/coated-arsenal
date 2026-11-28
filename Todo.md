@@ -73,10 +73,12 @@
 - [x] Commit + push
 
 ## Phase 6 — Custom Piston Behavior
-- [ ] Implement `CastPistonBlock` extending PistonBlock with maxPushLimit + canPushObsidian
-- [ ] Implement `PistonHandlerMixin` for push cap + obsidian push
-- [ ] Sticky piston conversion via slimeball
-- [ ] Commit + push
+- [x] Implement `CastPistonBlock` extending PistonBaseBlock with maxPushLimit + canPushObsidian
+- [x] Implement `PistonPushLimitMixin` for push cap (MAX_PUSH_DEPTH override)
+- [ ] Implement obsidian push (netherite) — deferred (requires isPushable mixin)
+- [ ] Sticky piston conversion via slimeball — deferred
+- [x] Register coated piston blocks + items + creative tab
+- [x] Commit + push
 
 ## Phase 7 — Rendering, Particles, Sounds
 - [ ] Implement `CastingStationRenderer` (BER): upper fluid quad, pouring stream quad, in-mold item render
