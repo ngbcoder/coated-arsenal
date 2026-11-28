@@ -1,5 +1,5 @@
 {
-  "credit": "Standalone Casting Mold Block",
+  "credit": "Nolan Bragan",
   "parent": "block/block",
   "textures": {
     "base": "minecraft:block/polished_deepslate",

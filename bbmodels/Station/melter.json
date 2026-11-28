@@ -1,5 +1,5 @@
 {
-  "credit": "Standalone Melter Block",
+  "credit": "Nolan Bragan",
   "parent": "block/block",
   "textures": {
     "frame": "minecraft:block/polished_deepslate",
