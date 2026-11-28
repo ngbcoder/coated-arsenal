@@ -57,6 +57,7 @@
 - [x] Register coated trident items (stone-clad ... netherite-forged)
 - [x] Add item models/textures (placeholder)
 - [x] Add lang entries
+- [x] Add Coated Arsenal creative tab
 - [ ] Register wooden piston base item (`wooden_piston`) (deferred to Phase 6)
 - [ ] Register coated piston items (deferred to Phase 6)
 - [x] Commit + push
