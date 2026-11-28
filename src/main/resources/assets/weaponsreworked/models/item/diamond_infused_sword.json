@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "weaponsreworked:item/diamond_infused_sword"
+  }
+}

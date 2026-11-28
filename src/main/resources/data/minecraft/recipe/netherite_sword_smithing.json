@@ -1,0 +1,10 @@
+{
+  "fabric:load_conditions": [{"condition": "fabric:false"}],
+  "type": "minecraft:smithing_transform",
+  "base": "minecraft:diamond_sword",
+  "addition": "minecraft:netherite_ingot",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "result": {
+    "id": "minecraft:netherite_sword"
+  }
+}

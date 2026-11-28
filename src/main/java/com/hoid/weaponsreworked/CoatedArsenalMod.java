@@ -20,6 +20,7 @@ public class CoatedArsenalMod implements ModInitializer {
 		// This code runs as soon as Minecraft is in a mod-load-ready state.
 		// Proceed with mild caution.
 
+		com.hoid.weaponsreworked.item.ModItems.initialize();
 		LOGGER.info("Coated Arsenal initializing!");
 	}
 

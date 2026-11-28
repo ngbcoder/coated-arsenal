@@ -1,0 +1,13 @@
+{
+  "fabric:load_conditions": [{"condition": "fabric:false"}],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [" # ", " # ", " | "],
+  "key": {
+    "#": "minecraft:stone",
+    "|": "minecraft:stick"
+  },
+  "result": {
+    "id": "minecraft:copper_sword"
+  }
+}

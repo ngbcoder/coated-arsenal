@@ -17,21 +17,22 @@
 - [x] Initial commit + push
 
 ## Phase 1 — Core Items & Recipe Overrides (Sword only)
-- [ ] Create `ModItems` registration class
-- [ ] Register `stone_clad_sword` item
-- [ ] Register `iron_coated_sword` item
-- [ ] Register `gold_gilded_sword` item
-- [ ] Register `diamond_infused_sword` item
-- [ ] Register `netherite_forged_sword` item
-- [ ] Add item models/textures (placeholder)
-- [ ] Add lang entries (en_us) for all new items
-- [ ] Add vanilla recipe overrides to disable `stone_sword`
-- [ ] Add vanilla recipe override to disable `iron_sword`
-- [ ] Add vanilla recipe override to disable `golden_sword`
-- [ ] Add vanilla recipe override to disable `diamond_sword`
-- [ ] Add vanilla recipe override to disable `netherite_sword`
-- [ ] Verify wooden sword recipe remains
-- [ ] Commit + push
+- [x] Create `ModItems` registration class
+- [x] Register `stone_clad_sword` item
+- [x] Register `iron_coated_sword` item
+- [x] Register `gold_gilded_sword` item
+- [x] Register `diamond_infused_sword` item
+- [x] Register `netherite_forged_sword` item
+- [x] Add item models/textures (placeholder)
+- [x] Add lang entries (en_us) for all new items
+- [x] Add vanilla recipe overrides to disable `stone_sword`
+- [x] Add vanilla recipe override to disable `iron_sword`
+- [x] Add vanilla recipe override to disable `golden_sword`
+- [x] Add vanilla recipe override to disable `diamond_sword`
+- [x] Add vanilla recipe override to disable `netherite_sword` (smithing)
+- [x] Add vanilla recipe override to disable `copper_sword`
+- [ ] Verify wooden sword recipe remains (in-game check)
+- [x] Commit + push (items)
 
 ## Phase 2 — Coating Recipe System
 - [ ] Define `CoatingRecipe` JSON schema (input weapon, melted material, min heat, output weapon)
