@@ -49,7 +49,7 @@
 - [x] Sync state to clients (getUpdateTag / getUpdatePacket)
 - [x] Add LIT light level 13
 - [x] Register block + block entity + BlockItem
-- [ ] Commit + push (phase 3)
+- [x] Commit + push (phase 3)
 
 ## Phase 4 — Molds & Base Items
 - [ ] Register `weapon_mold` item

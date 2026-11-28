@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 public class ModBlocks {
 	public static final CastingStationBlock CASTING_STATION = new CastingStationBlock(
 			BlockBehaviour.Properties.of()
+					.setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, com.hoid.weaponsreworked.CoatedArsenalMod.id("casting_station")))
 					.strength(3.5f)
 					.lightLevel(state -> state.getValue(CastingStationBlock.LIT) ? 13 : 0)
 	);
