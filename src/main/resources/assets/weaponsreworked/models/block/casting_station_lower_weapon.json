@@ -1,0 +1,80 @@
+{
+  "credit": "Vertical Casting Station - Lower Basin (Weapon Mold)",
+  "parent": "yourmod:block/casting_station_lower",
+  "textures": {
+    "mold": "minecraft:block/terracotta",
+    "cavity": "minecraft:block/brown_terracotta"
+  },
+  "elements": [
+    {
+      "name": "mold_plate_base",
+      "from": [4, 5.6, 4],
+      "to": [12, 6.2, 12],
+      "faces": {
+        "north": {"uv": [4, 10, 12, 11], "texture": "#mold"},
+        "east": {"uv": [4, 10, 12, 11], "texture": "#mold"},
+        "south": {"uv": [4, 10, 12, 11], "texture": "#mold"},
+        "west": {"uv": [4, 10, 12, 11], "texture": "#mold"},
+        "up": {"uv": [4, 4, 12, 12], "texture": "#cavity"}
+      }
+    },
+    {
+      "name": "mold_wall_left_upper",
+      "from": [4, 6.2, 4],
+      "to": [7, 7, 8.5],
+      "faces": {
+        "north": {"uv": [4, 9, 7, 10], "texture": "#mold"},
+        "east": {"uv": [4, 9, 8.5, 10], "texture": "#cavity"},
+        "south": {"uv": [4, 9, 7, 10], "texture": "#cavity"},
+        "west": {"uv": [4, 9, 8.5, 10], "texture": "#mold"},
+        "up": {"uv": [4, 4, 7, 8.5], "texture": "#mold"}
+      }
+    },
+    {
+      "name": "mold_wall_right_upper",
+      "from": [9, 6.2, 4],
+      "to": [12, 7, 8.5],
+      "faces": {
+        "north": {"uv": [9, 9, 12, 10], "texture": "#mold"},
+        "east": {"uv": [4, 9, 8.5, 10], "texture": "#mold"},
+        "south": {"uv": [9, 9, 12, 10], "texture": "#cavity"},
+        "west": {"uv": [4, 9, 8.5, 10], "texture": "#cavity"},
+        "up": {"uv": [9, 4, 12, 8.5], "texture": "#mold"}
+      }
+    },
+    {
+      "name": "mold_wall_left_lower",
+      "from": [4, 6.2, 9.5],
+      "to": [7.25, 7, 12],
+      "faces": {
+        "north": {"uv": [4, 9, 7.25, 10], "texture": "#cavity"},
+        "east": {"uv": [9.5, 9, 12, 10], "texture": "#cavity"},
+        "south": {"uv": [4, 9, 7.25, 10], "texture": "#mold"},
+        "west": {"uv": [9.5, 9, 12, 10], "texture": "#mold"},
+        "up": {"uv": [4, 9.5, 7.25, 12], "texture": "#mold"}
+      }
+    },
+    {
+      "name": "mold_wall_right_lower",
+      "from": [8.75, 6.2, 9.5],
+      "to": [12, 7, 12],
+      "faces": {
+        "north": {"uv": [8.75, 9, 12, 10], "texture": "#cavity"},
+        "east": {"uv": [9.5, 9, 12, 10], "texture": "#mold"},
+        "south": {"uv": [8.75, 9, 12, 10], "texture": "#mold"},
+        "west": {"uv": [9.5, 9, 12, 10], "texture": "#cavity"},
+        "up": {"uv": [8.75, 9.5, 12, 12], "texture": "#mold"}
+      }
+    },
+    {
+      "name": "mold_tip_cap",
+      "from": [7, 6.2, 4],
+      "to": [9, 7, 5],
+      "faces": {
+        "north": {"uv": [7, 9, 9, 10], "texture": "#mold"},
+        "south": {"uv": [7, 9, 9, 10], "texture": "#cavity"},
+        "up": {"uv": [7, 4, 9, 5], "texture": "#mold"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "credit": "Vertical Casting Station - Lower Basin (Mechanical Mold)",
+  "parent": "yourmod:block/casting_station_lower",
+  "textures": {
+    "mold": "minecraft:block/terracotta",
+    "cavity": "minecraft:block/gray_terracotta",
+    "pin": "minecraft:block/anvil"
+  },
+  "elements": [
+    {
+      "name": "mech_mold_floor",
+      "from": [4, 5.6, 4],
+      "to": [12, 6.2, 12],
+      "faces": {
+        "north": {"uv": [4, 10, 12, 11], "texture": "#mold"},
+        "east": {"uv": [4, 10, 12, 11], "texture": "#mold"},
+        "south": {"uv": [4, 10, 12, 11], "texture": "#mold"},
+        "west": {"uv": [4, 10, 12, 11], "texture": "#mold"},
+        "up": {"uv": [4, 4, 12, 12], "texture": "#cavity"}
+      }
+    },
+    {
+      "name": "mech_wall_north",
+      "from": [4, 6.2, 4],
+      "to": [12, 7.2, 5.5],
+      "faces": {
+        "north": {"uv": [4, 9, 12, 10], "texture": "#mold"},
+        "south": {"uv": [4, 9, 12, 10], "texture": "#cavity"},
+        "up": {"uv": [4, 4, 12, 5.5], "texture": "#mold"}
+      }
+    },
+    {
+      "name": "mech_wall_south",
+      "from": [4, 6.2, 10.5],
+      "to": [12, 7.2, 12],
+      "faces": {
+        "north": {"uv": [4, 9, 12, 10], "texture": "#cavity"},
+        "south": {"uv": [4, 9, 12, 10], "texture": "#mold"},
+        "up": {"uv": [4, 10.5, 12, 12], "texture": "#mold"}
+      }
+    },
+    {
+      "name": "mech_wall_west",
+      "from": [4, 6.2, 5.5],
+      "to": [5.5, 7.2, 10.5],
+      "faces": {
+        "east": {"uv": [5.5, 9, 10.5, 10], "texture": "#cavity"},
+        "west": {"uv": [5.5, 9, 10.5, 10], "texture": "#mold"},
+        "up": {"uv": [4, 5.5, 5.5, 10.5], "texture": "#mold"}
+      }
+    },
+    {
+      "name": "mech_wall_east",
+      "from": [10.5, 6.2, 5.5],
+      "to": [12, 7.2, 10.5],
+      "faces": {
+        "east": {"uv": [5.5, 9, 10.5, 10], "texture": "#mold"},
+        "west": {"uv": [5.5, 9, 10.5, 10], "texture": "#cavity"},
+        "up": {"uv": [10.5, 5.5, 12, 10.5], "texture": "#mold"}
+      }
+    },
+    {
+      "name": "corner_pin_nw",
+      "from": [4.25, 7.2, 4.25],
+      "to": [5.25, 7.7, 5.25],
+      "faces": {
+        "north": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "east": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "south": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "west": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "up": {"uv": [0, 0, 1, 1], "texture": "#pin"}
+      }
+    },
+    {
+      "name": "corner_pin_ne",
+      "from": [10.75, 7.2, 4.25],
+      "to": [11.75, 7.7, 5.25],
+      "faces": {
+        "north": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "east": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "south": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "west": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "up": {"uv": [0, 0, 1, 1], "texture": "#pin"}
+      }
+    },
+    {
+      "name": "corner_pin_sw",
+      "from": [4.25, 7.2, 10.75],
+      "to": [5.25, 7.7, 11.75],
+      "faces": {
+        "north": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "east": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "south": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "west": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "up": {"uv": [0, 0, 1, 1], "texture": "#pin"}
+      }
+    },
+    {
+      "name": "corner_pin_se",
+      "from": [10.75, 7.2, 10.75],
+      "to": [11.75, 7.7, 11.75],
+      "faces": {
+        "north": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "east": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "south": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "west": {"uv": [0, 0, 1, 1], "texture": "#pin"},
+        "up": {"uv": [0, 0, 1, 1], "texture": "#pin"}
+      }
+    }
+  ]
+}

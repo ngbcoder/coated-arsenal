@@ -1,9 +1,20 @@
 {
   "multipart": [
-    { "when": { "half": "lower", "facing": "north" }, "apply": { "model": "weaponsreworked:block/casting_station_lower" } },
-    { "when": { "half": "lower", "facing": "east" }, "apply": { "model": "weaponsreworked:block/casting_station_lower", "y": 90 } },
-    { "when": { "half": "lower", "facing": "south" }, "apply": { "model": "weaponsreworked:block/casting_station_lower", "y": 180 } },
-    { "when": { "half": "lower", "facing": "west" }, "apply": { "model": "weaponsreworked:block/casting_station_lower", "y": 270 } },
+    { "when": { "half": "lower", "mold_type": "none", "facing": "north" }, "apply": { "model": "weaponsreworked:block/casting_station_lower" } },
+    { "when": { "half": "lower", "mold_type": "none", "facing": "east" }, "apply": { "model": "weaponsreworked:block/casting_station_lower", "y": 90 } },
+    { "when": { "half": "lower", "mold_type": "none", "facing": "south" }, "apply": { "model": "weaponsreworked:block/casting_station_lower", "y": 180 } },
+    { "when": { "half": "lower", "mold_type": "none", "facing": "west" }, "apply": { "model": "weaponsreworked:block/casting_station_lower", "y": 270 } },
+
+    { "when": { "half": "lower", "mold_type": "weapon", "facing": "north" }, "apply": { "model": "weaponsreworked:block/casting_station_lower_weapon" } },
+    { "when": { "half": "lower", "mold_type": "weapon", "facing": "east" }, "apply": { "model": "weaponsreworked:block/casting_station_lower_weapon", "y": 90 } },
+    { "when": { "half": "lower", "mold_type": "weapon", "facing": "south" }, "apply": { "model": "weaponsreworked:block/casting_station_lower_weapon", "y": 180 } },
+    { "when": { "half": "lower", "mold_type": "weapon", "facing": "west" }, "apply": { "model": "weaponsreworked:block/casting_station_lower_weapon", "y": 270 } },
+
+    { "when": { "half": "lower", "mold_type": "mechanical", "facing": "north" }, "apply": { "model": "weaponsreworked:block/casting_station_lower_mechanical" } },
+    { "when": { "half": "lower", "mold_type": "mechanical", "facing": "east" }, "apply": { "model": "weaponsreworked:block/casting_station_lower_mechanical", "y": 90 } },
+    { "when": { "half": "lower", "mold_type": "mechanical", "facing": "south" }, "apply": { "model": "weaponsreworked:block/casting_station_lower_mechanical", "y": 180 } },
+    { "when": { "half": "lower", "mold_type": "mechanical", "facing": "west" }, "apply": { "model": "weaponsreworked:block/casting_station_lower_mechanical", "y": 270 } },
+
     { "when": { "half": "upper", "facing": "north" }, "apply": { "model": "weaponsreworked:block/casting_station_upper" } },
     { "when": { "half": "upper", "facing": "east" }, "apply": { "model": "weaponsreworked:block/casting_station_upper", "y": 90 } },
     { "when": { "half": "upper", "facing": "south" }, "apply": { "model": "weaponsreworked:block/casting_station_upper", "y": 180 } },
