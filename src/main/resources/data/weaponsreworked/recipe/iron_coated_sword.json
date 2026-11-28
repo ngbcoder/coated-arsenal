@@ -1,0 +1,7 @@
+{
+  "type": "weaponsreworked:coating",
+  "baseWeapon": "weaponsreworked:stone_clad_sword",
+  "meltMaterial": "minecraft:iron_ingot",
+  "minHeat": 1,
+  "result": {"id": "weaponsreworked:iron_coated_sword"}
+}

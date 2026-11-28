@@ -1,0 +1,7 @@
+{
+  "type": "weaponsreworked:coating",
+  "baseWeapon": "minecraft:wooden_sword",
+  "meltMaterial": ["minecraft:stone", "minecraft:cobblestone"],
+  "minHeat": 1,
+  "result": {"id": "weaponsreworked:stone_clad_sword"}
+}

@@ -1,0 +1,7 @@
+{
+  "type": "weaponsreworked:coating",
+  "baseWeapon": "weaponsreworked:gold_gilded_sword",
+  "meltMaterial": "minecraft:diamond",
+  "minHeat": 2,
+  "result": {"id": "weaponsreworked:diamond_infused_sword"}
+}

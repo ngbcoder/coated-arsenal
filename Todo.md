@@ -35,11 +35,11 @@
 - [x] Commit + push (items)
 
 ## Phase 2 — Coating Recipe System
-- [ ] Define `CoatingRecipe` JSON schema (input weapon, melted material, min heat, output weapon)
-- [ ] Implement `CoatingRecipe` class + serializer
-- [ ] Register recipe type & serializer
-- [ ] Add coating recipes JSON for all 5 tiers (sword)
-- [ ] Commit + push
+- [x] Define `CoatingRecipe` JSON schema (input weapon, melted material, min heat, output weapon)
+- [x] Implement `CoatingRecipe` class + serializer
+- [x] Register recipe type & serializer
+- [x] Add coating recipes JSON for all 5 tiers (sword)
+- [x] Commit + push
 
 ## Phase 3 — 2-Wide Casting Foundry Block
 - [ ] Implement `FoundryBlock` (LEFT/RIGHT blockstate, facing, synchronized breaking)
