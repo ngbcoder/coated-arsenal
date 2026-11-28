@@ -52,15 +52,14 @@
 - [x] Commit + push (phase 3)
 
 ## Phase 4 — Molds & Base Items
-- [ ] Register `weapon_mold` item
-- [ ] Register `mechanical_mold` item
-- [ ] Register wooden trident item (if not vanilla) / use vanilla wooden trident
-- [ ] Register wooden piston base item (`wooden_piston`)
-- [ ] Register coated trident items (stone-clad ... netherite-forged)
-- [ ] Register coated piston items (stone-clad ... netherite-forged) with tier push limits
-- [ ] Add item models/textures (placeholder)
-- [ ] Add lang entries
-- [ ] Commit + push
+- [x] Register `weapon_mold` item
+- [x] Register `mechanical_mold` item
+- [x] Register coated trident items (stone-clad ... netherite-forged)
+- [x] Add item models/textures (placeholder)
+- [x] Add lang entries
+- [ ] Register wooden piston base item (`wooden_piston`) (deferred to Phase 6)
+- [ ] Register coated piston items (deferred to Phase 6)
+- [x] Commit + push
 
 ## Phase 5 — Station GUI / Interaction Logic
 - [ ] Right-click lower block to insert mold + base item

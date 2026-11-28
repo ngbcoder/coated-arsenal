@@ -3,5 +3,12 @@
   "item.weaponsreworked.iron_coated_sword": "Iron-Coated Sword",
   "item.weaponsreworked.gold_gilded_sword": "Gold-Gilded Sword",
   "item.weaponsreworked.diamond_infused_sword": "Diamond-Infused Sword",
-  "item.weaponsreworked.netherite_forged_sword": "Netherite-Forged Sword"
+  "item.weaponsreworked.netherite_forged_sword": "Netherite-Forged Sword",
+  "item.weaponsreworked.weapon_mold": "Weapon Mold",
+  "item.weaponsreworked.mechanical_mold": "Mechanical Mold",
+  "item.weaponsreworked.stone_clad_trident": "Stone-Clad Trident",
+  "item.weaponsreworked.iron_coated_trident": "Iron-Coated Trident",
+  "item.weaponsreworked.gold_gilded_trident": "Gold-Gilded Trident",
+  "item.weaponsreworked.diamond_infused_trident": "Diamond-Infused Trident",
+  "item.weaponsreworked.netherite_forged_trident": "Netherite-Forged Trident"
 }
