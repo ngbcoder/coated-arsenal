@@ -76,7 +76,8 @@
 - [x] Implement `CastPistonBlock` extending PistonBaseBlock with maxPushLimit + canPushObsidian
 - [x] Implement `PistonPushLimitMixin` for push cap (MAX_PUSH_DEPTH override)
 - [ ] Implement obsidian push (netherite) — deferred (requires isPushable mixin)
-- [ ] Sticky piston conversion via slimeball — deferred
+- [x] Sticky piston conversion via slime/honey (right-click)
+- [x] Register coated sticky piston blocks + items + creative tab
 - [x] Register coated piston blocks + items + creative tab
 - [x] Commit + push
 
