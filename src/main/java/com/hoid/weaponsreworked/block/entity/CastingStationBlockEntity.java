@@ -47,8 +47,23 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 		super(com.hoid.weaponsreworked.block.entity.ModBlockEntities.CASTING_STATION, pos, state);
 	}
 
+	private void updateMoldType() {
+		if (level == null) return;
+		BlockState state = getBlockState();
+		CastingStationBlock.MoldType mt = CastingStationBlock.MoldType.NONE;
+		if (!items.get(SLOT_MOLD).isEmpty()) {
+			Item m = items.get(SLOT_MOLD).getItem();
+			if (m == com.hoid.weaponsreworked.item.ModItems.WEAPON_MOLD) mt = CastingStationBlock.MoldType.WEAPON;
+			else if (m == com.hoid.weaponsreworked.item.ModItems.MECHANICAL_MOLD) mt = CastingStationBlock.MoldType.MECHANICAL;
+		}
+		if (state.getValue(CastingStationBlock.MOLD_TYPE) != mt) {
+			level.setBlock(worldPosition, state.setValue(CastingStationBlock.MOLD_TYPE, mt), 3);
+		}
+	}
+
 	public void tick() {
 		if (level == null || level.isClientSide()) return;
+		updateMoldType();
 		BlockState state = getBlockState();
 		boolean lit = false;
 		if (!moltenReady) {
@@ -126,6 +141,7 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 		if (stack.getItem() == com.hoid.weaponsreworked.item.ModItems.WEAPON_MOLD || stack.getItem() == com.hoid.weaponsreworked.item.ModItems.MECHANICAL_MOLD) {
 			if (items.get(SLOT_MOLD).isEmpty()) {
 				items.set(SLOT_MOLD, stack.split(1));
+				updateMoldType();
 				setChanged();
 				return InteractionResult.CONSUME;
 			}
