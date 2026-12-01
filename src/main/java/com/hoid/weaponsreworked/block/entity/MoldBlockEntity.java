@@ -2,11 +2,9 @@ package com.hoid.weaponsreworked.block.entity;
 
 import com.hoid.weaponsreworked.block.MelterBlock;
 import com.hoid.weaponsreworked.block.MoldBlock;
+import com.hoid.weaponsreworked.block.ModBlocks;
 import com.hoid.weaponsreworked.block.PipeBlock;
 import com.hoid.weaponsreworked.item.ModItems;
-import com.hoid.weaponsreworked.recipe.CoatingRecipe;
-import com.hoid.weaponsreworked.recipe.CoatingRecipeInput;
-import com.hoid.weaponsreworked.recipe.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -185,38 +183,98 @@ public class MoldBlockEntity extends BlockEntity implements WorldlyContainer {
 	}
 
 	public boolean hasValidRecipe() {
-		if (level == null || level.getServer() == null) return false;
+		return !getCastedResult().isEmpty();
+	}
+
+	public ItemStack getCastedResult() {
 		ItemStack mold = items.get(SLOT_MOLD);
 		ItemStack base = items.get(SLOT_BASE);
-		if (mold.isEmpty() || base.isEmpty() || moltenMaterial.isEmpty()) return false;
-		var rm = level.getServer().getRecipeManager();
-		CoatingRecipeInput recipeInput = new CoatingRecipeInput(mold, base, moltenMaterial);
-		var opt = rm.getRecipeFor(ModRecipes.COATING_RECIPE_TYPE, recipeInput, level);
-		if (opt.isPresent()) {
-			CoatingRecipe recipe = (CoatingRecipe) opt.get().value();
-			return moltenHeat >= recipe.getMinHeat();
+		if (mold.isEmpty() || base.isEmpty() || moltenMaterial.isEmpty()) return ItemStack.EMPTY;
+
+		Item moldItem = mold.getItem();
+		Item baseItem = base.getItem();
+		Item matItem = moltenMaterial.getItem();
+
+		boolean isStone = matItem == Items.STONE || matItem == Items.COBBLESTONE;
+		boolean isIron = matItem == Items.IRON_INGOT;
+		boolean isGold = matItem == Items.GOLD_INGOT;
+		boolean isDiamond = matItem == Items.DIAMOND;
+		boolean isNetherite = matItem == Items.NETHERITE_INGOT;
+
+		int requiredHeat = isDiamond ? 2 : (isNetherite ? 3 : 1);
+		if (moltenHeat < requiredHeat) return ItemStack.EMPTY;
+
+		// Weapon mold
+		if (moldItem == ModItems.WEAPON_MOLD) {
+			if (baseItem == Items.WOODEN_SWORD && isStone) return new ItemStack(ModItems.STONE_CLAD_SWORD);
+			if (baseItem == ModItems.STONE_CLAD_SWORD && isIron) return new ItemStack(ModItems.IRON_COATED_SWORD);
+			if (baseItem == ModItems.IRON_COATED_SWORD && isGold) return new ItemStack(ModItems.GOLD_GILDED_SWORD);
+			if (baseItem == ModItems.GOLD_GILDED_SWORD && isDiamond) return new ItemStack(ModItems.DIAMOND_INFUSED_SWORD);
+			if (baseItem == ModItems.DIAMOND_INFUSED_SWORD && isNetherite) return new ItemStack(ModItems.NETHERITE_FORGED_SWORD);
+
+			if (baseItem == Items.TRIDENT && isStone) return new ItemStack(ModItems.STONE_CLAD_TRIDENT);
+			if (baseItem == ModItems.STONE_CLAD_TRIDENT && isIron) return new ItemStack(ModItems.IRON_COATED_TRIDENT);
+			if (baseItem == ModItems.IRON_COATED_TRIDENT && isGold) return new ItemStack(ModItems.GOLD_GILDED_TRIDENT);
+			if (baseItem == ModItems.GOLD_GILDED_TRIDENT && isDiamond) return new ItemStack(ModItems.DIAMOND_INFUSED_TRIDENT);
+			if (baseItem == ModItems.DIAMOND_INFUSED_TRIDENT && isNetherite) return new ItemStack(ModItems.NETHERITE_FORGED_TRIDENT);
 		}
-		return false;
+
+		// Tool mold
+		if (moldItem == ModItems.TOOL_MOLD) {
+			if (baseItem == Items.WOODEN_PICKAXE && isStone) return new ItemStack(ModItems.STONE_CLAD_PICKAXE);
+			if (baseItem == ModItems.STONE_CLAD_PICKAXE && isIron) return new ItemStack(ModItems.IRON_COATED_PICKAXE);
+			if (baseItem == ModItems.STONE_CLAD_PICKAXE && isGold) return new ItemStack(ModItems.GOLD_GILDED_PICKAXE);
+			if (baseItem == ModItems.GOLD_GILDED_PICKAXE && isDiamond) return new ItemStack(ModItems.DIAMOND_INFUSED_PICKAXE);
+			if (baseItem == ModItems.DIAMOND_INFUSED_PICKAXE && isNetherite) return new ItemStack(ModItems.NETHERITE_FORGED_PICKAXE);
+
+			if (baseItem == Items.WOODEN_SHOVEL && isStone) return new ItemStack(ModItems.STONE_CLAD_SHOVEL);
+			if (baseItem == ModItems.STONE_CLAD_SHOVEL && isIron) return new ItemStack(ModItems.IRON_COATED_SHOVEL);
+			if (baseItem == ModItems.STONE_CLAD_SHOVEL && isGold) return new ItemStack(ModItems.GOLD_GILDED_SHOVEL);
+			if (baseItem == ModItems.GOLD_GILDED_SHOVEL && isDiamond) return new ItemStack(ModItems.DIAMOND_INFUSED_SHOVEL);
+			if (baseItem == ModItems.DIAMOND_INFUSED_SHOVEL && isNetherite) return new ItemStack(ModItems.NETHERITE_FORGED_SHOVEL);
+
+			if (baseItem == Items.WOODEN_AXE && isStone) return new ItemStack(ModItems.STONE_CLAD_AXE);
+			if (baseItem == ModItems.STONE_CLAD_AXE && isIron) return new ItemStack(ModItems.IRON_COATED_AXE);
+			if (baseItem == ModItems.STONE_CLAD_AXE && isGold) return new ItemStack(ModItems.GOLD_GILDED_AXE);
+			if (baseItem == ModItems.GOLD_GILDED_AXE && isDiamond) return new ItemStack(ModItems.DIAMOND_INFUSED_AXE);
+			if (baseItem == ModItems.DIAMOND_INFUSED_AXE && isNetherite) return new ItemStack(ModItems.NETHERITE_FORGED_AXE);
+
+			if (baseItem == Items.WOODEN_HOE && isStone) return new ItemStack(ModItems.STONE_CLAD_HOE);
+			if (baseItem == ModItems.STONE_CLAD_HOE && isIron) return new ItemStack(ModItems.IRON_COATED_HOE);
+			if (baseItem == ModItems.STONE_CLAD_HOE && isGold) return new ItemStack(ModItems.GOLD_GILDED_HOE);
+			if (baseItem == ModItems.GOLD_GILDED_HOE && isDiamond) return new ItemStack(ModItems.DIAMOND_INFUSED_HOE);
+			if (baseItem == ModItems.DIAMOND_INFUSED_HOE && isNetherite) return new ItemStack(ModItems.NETHERITE_FORGED_HOE);
+		}
+
+		// Mechanical mold (Pistons)
+		if (moldItem == ModItems.MECHANICAL_MOLD) {
+			if (baseItem == Items.PISTON && isStone) return new ItemStack(ModBlocks.STONE_CLAD_PISTON);
+			if (baseItem == ModBlocks.STONE_CLAD_PISTON.asItem() && isIron) return new ItemStack(ModBlocks.IRON_COATED_PISTON);
+			if (baseItem == ModBlocks.IRON_COATED_PISTON.asItem() && isGold) return new ItemStack(ModBlocks.GOLD_GILDED_PISTON);
+			if (baseItem == ModBlocks.GOLD_GILDED_PISTON.asItem() && isDiamond) return new ItemStack(ModBlocks.DIAMOND_INFUSED_PISTON);
+			if (baseItem == ModBlocks.DIAMOND_INFUSED_PISTON.asItem() && isNetherite) return new ItemStack(ModBlocks.NETHERITE_FORGED_PISTON);
+
+			if (baseItem == Items.STICKY_PISTON && isStone) return new ItemStack(ModBlocks.STONE_CLAD_STICKY_PISTON);
+			if (baseItem == ModBlocks.STONE_CLAD_STICKY_PISTON.asItem() && isIron) return new ItemStack(ModBlocks.IRON_COATED_STICKY_PISTON);
+			if (baseItem == ModBlocks.IRON_COATED_STICKY_PISTON.asItem() && isGold) return new ItemStack(ModBlocks.GOLD_GILDED_STICKY_PISTON);
+			if (baseItem == ModBlocks.GOLD_GILDED_STICKY_PISTON.asItem() && isDiamond) return new ItemStack(ModBlocks.DIAMOND_INFUSED_STICKY_PISTON);
+			if (baseItem == ModBlocks.DIAMOND_INFUSED_STICKY_PISTON.asItem() && isNetherite) return new ItemStack(ModBlocks.NETHERITE_FORGED_STICKY_PISTON);
+		}
+
+		return ItemStack.EMPTY;
 	}
 
 	private void finishPour(ServerLevel serverLevel) {
-		if (level == null || level.getServer() == null) return;
+		if (level == null) return;
 		ItemStack base = items.get(SLOT_BASE);
-		ItemStack mold = items.get(SLOT_MOLD);
 		if (base.isEmpty()) { moltenReady = false; moltenMaterial = ItemStack.EMPTY; return; }
-		var rm = level.getServer().getRecipeManager();
-		CoatingRecipeInput recipeInput = new CoatingRecipeInput(mold, base, moltenMaterial);
-		var opt = rm.getRecipeFor(ModRecipes.COATING_RECIPE_TYPE, recipeInput, level);
-		if (opt.isPresent()) {
-			CoatingRecipe recipe = (CoatingRecipe) opt.get().value();
-			if (moltenHeat >= recipe.getMinHeat()) {
-				ItemStack result = recipe.assemble(recipeInput);
-				result.set(DataComponents.ENCHANTMENTS, base.get(DataComponents.ENCHANTMENTS));
-				result.set(DataComponents.CUSTOM_NAME, base.get(DataComponents.CUSTOM_NAME));
-				result.setDamageValue(base.getDamageValue());
-				items.set(SLOT_BASE, result);
-				readyToExtract = true;
-			}
+		ItemStack result = getCastedResult();
+		if (!result.isEmpty()) {
+			result.set(DataComponents.ENCHANTMENTS, base.get(DataComponents.ENCHANTMENTS));
+			result.set(DataComponents.CUSTOM_NAME, base.get(DataComponents.CUSTOM_NAME));
+			result.setDamageValue(base.getDamageValue());
+			items.set(SLOT_BASE, result);
+			readyToExtract = true;
 		}
 
 		// Hardening particles & sounds
