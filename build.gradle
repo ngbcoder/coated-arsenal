@@ -20,6 +20,12 @@ loom {
 			sourceSet sourceSets.client
 		}
 	}
+
+	runs {
+		client {
+			vmArg("-XX:+AllowEnhancedClassRedefinition")
+		}
+	}
 }
 
 dependencies {
