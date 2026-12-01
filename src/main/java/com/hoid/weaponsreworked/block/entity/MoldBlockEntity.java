@@ -14,6 +14,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -304,24 +305,39 @@ public class MoldBlockEntity extends BlockEntity implements WorldlyContainer {
 				items.set(SLOT_MOLD, stack.split(1));
 				updateMoldType();
 				setChanged();
+				player.sendOverlayMessage(Component.literal("§a[Foundry] Mold inserted."));
 				return InteractionResult.CONSUME;
+			} else {
+				player.sendOverlayMessage(Component.literal("§c[Foundry] Mold slot is already occupied."));
 			}
 		}
-		if (isBaseItem(stack) && items.get(SLOT_BASE).isEmpty() && !items.get(SLOT_MOLD).isEmpty()) {
+		if (isBaseItem(stack) && items.get(SLOT_BASE).isEmpty()) {
+			if (items.get(SLOT_MOLD).isEmpty()) {
+				player.sendOverlayMessage(Component.literal("§c[Foundry] Insert a mold before placing a base item!"));
+				return InteractionResult.CONSUME;
+			}
 			items.set(SLOT_BASE, stack.split(1));
 			setChanged();
+			player.sendOverlayMessage(Component.literal("§a[Foundry] Base item inserted."));
 			return InteractionResult.CONSUME;
 		}
 		if (isFuel(stack) && items.get(SLOT_FUEL).isEmpty()) {
 			items.set(SLOT_FUEL, stack.split(1));
 			setChanged();
+			player.sendOverlayMessage(Component.literal("§a[Foundry] Fuel inserted."));
 			return InteractionResult.CONSUME;
 		}
-		if (isMaterial(stack) && items.get(SLOT_MATERIAL).isEmpty() && !moltenReady) {
+		if (isMaterial(stack) && items.get(SLOT_MATERIAL).isEmpty()) {
+			if (moltenReady) {
+				player.sendOverlayMessage(Component.literal("§c[Foundry] Molten material is already ready!"));
+				return InteractionResult.CONSUME;
+			}
 			items.set(SLOT_MATERIAL, stack.split(1));
 			setChanged();
+			player.sendOverlayMessage(Component.literal("§a[Foundry] Melt material inserted."));
 			return InteractionResult.CONSUME;
 		}
+		player.sendOverlayMessage(Component.literal("§c[Foundry] Invalid item for this station or slot full."));
 		return InteractionResult.PASS;
 	}
 
@@ -333,18 +349,27 @@ public class MoldBlockEntity extends BlockEntity implements WorldlyContainer {
 			readyToExtract = false;
 			if (!player.getInventory().add(res)) player.drop(res, false, Prediction.SERVER_ONLY);
 			setChanged();
+			player.sendOverlayMessage(Component.literal("§a[Foundry] Item extracted."));
 			return InteractionResult.CONSUME;
 		}
 		if (moltenReady && !items.get(SLOT_BASE).isEmpty() && !pouring) {
+			if (items.get(SLOT_MOLD).isEmpty()) {
+				player.sendOverlayMessage(Component.literal("§c[Foundry] Cannot pour without a mold inserted!"));
+				level.playSound(null, worldPosition, SoundEvents.DISPENSER_FAIL, SoundSource.BLOCKS, 1.0f, 1.0f);
+				return InteractionResult.CONSUME;
+			}
 			if (hasValidRecipe()) {
 				pouring = true;
 				pourProgress = 0;
 				setChanged();
+				player.sendOverlayMessage(Component.literal("§e[Foundry] Pouring molten metal..."));
 			} else {
 				level.playSound(null, worldPosition, SoundEvents.DISPENSER_FAIL, SoundSource.BLOCKS, 1.0f, 1.0f);
+				player.sendOverlayMessage(Component.literal("§c[Foundry] Invalid recipe or insufficient heat tier!"));
 			}
 			return InteractionResult.CONSUME;
 		}
+		player.sendOverlayMessage(Component.literal("§7[Foundry] Add melt material + fuel to melt, and mold + base item to cast."));
 		return InteractionResult.PASS;
 	}
 
