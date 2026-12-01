@@ -13,6 +13,7 @@ public class ModBlockEntities {
 	public static BlockEntityType<CastingStationBlockEntity> CASTING_STATION;
 	public static BlockEntityType<MoldBlockEntity> MOLD;
 	public static BlockEntityType<MelterBlockEntity> MELTER;
+	public static BlockEntityType<ArmorForgeBlockEntity> ARMOR_FORGE;
 
 	public static void initialize() {
 		CASTING_STATION = new BlockEntityType<>(CastingStationBlockEntity::new, Set.of(ModBlocks.CASTING_STATION));
@@ -32,6 +33,12 @@ public class ModBlockEntities {
 				BuiltInRegistries.BLOCK_ENTITY_TYPE,
 				CoatedArsenalMod.id("melter"),
 				MELTER
+		);
+		ARMOR_FORGE = new BlockEntityType<>(ArmorForgeBlockEntity::new, Set.of(ModBlocks.ARMOR_FORGE));
+		Registry.register(
+				BuiltInRegistries.BLOCK_ENTITY_TYPE,
+				CoatedArsenalMod.id("armor_forge"),
+				ARMOR_FORGE
 		);
 	}
 }

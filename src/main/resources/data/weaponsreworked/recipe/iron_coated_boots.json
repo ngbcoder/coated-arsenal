@@ -1,0 +1,8 @@
+{
+  "type": "weaponsreworked:coating",
+  "required_mold": "weaponsreworked:armor_mold",
+  "base_item": "weaponsreworked:stone_clad_boots",
+  "molten_material": "minecraft:iron_ingot",
+  "min_heat_tier": 1,
+  "result": {"id": "weaponsreworked:iron_coated_boots"}
+}

@@ -115,10 +115,37 @@ public class ModItems {
 	public static final Item DIAMOND_INFUSED_HOE = register(create("diamond_infused_hoe"), Item::new, new Item.Properties().hoe(DIAMOND_INFUSED, 0.0f, 0.0f));
 	public static final Item NETHERITE_FORGED_HOE = register(create("netherite_forged_hoe"), Item::new, new Item.Properties().hoe(NETHERITE_FORGED, 0.0f, 0.0f).fireResistant());
 
+	// Armor
+	public static final Item STONE_CLAD_HELMET = register(create("stone_clad_helmet"), Item::new, new Item.Properties().durability(165));
+	public static final Item STONE_CLAD_CHESTPLATE = register(create("stone_clad_chestplate"), Item::new, new Item.Properties().durability(240));
+	public static final Item STONE_CLAD_LEGGINGS = register(create("stone_clad_leggings"), Item::new, new Item.Properties().durability(225));
+	public static final Item STONE_CLAD_BOOTS = register(create("stone_clad_boots"), Item::new, new Item.Properties().durability(195));
+
+	public static final Item IRON_COATED_HELMET = register(create("iron_coated_helmet"), Item::new, new Item.Properties().durability(165));
+	public static final Item IRON_COATED_CHESTPLATE = register(create("iron_coated_chestplate"), Item::new, new Item.Properties().durability(240));
+	public static final Item IRON_COATED_LEGGINGS = register(create("iron_coated_leggings"), Item::new, new Item.Properties().durability(225));
+	public static final Item IRON_COATED_BOOTS = register(create("iron_coated_boots"), Item::new, new Item.Properties().durability(195));
+
+	public static final Item GOLD_GILDED_HELMET = register(create("gold_gilded_helmet"), Item::new, new Item.Properties().durability(77));
+	public static final Item GOLD_GILDED_CHESTPLATE = register(create("gold_gilded_chestplate"), Item::new, new Item.Properties().durability(112));
+	public static final Item GOLD_GILDED_LEGGINGS = register(create("gold_gilded_leggings"), Item::new, new Item.Properties().durability(105));
+	public static final Item GOLD_GILDED_BOOTS = register(create("gold_gilded_boots"), Item::new, new Item.Properties().durability(91));
+
+	public static final Item DIAMOND_INFUSED_HELMET = register(create("diamond_infused_helmet"), Item::new, new Item.Properties().durability(363));
+	public static final Item DIAMOND_INFUSED_CHESTPLATE = register(create("diamond_infused_chestplate"), Item::new, new Item.Properties().durability(528));
+	public static final Item DIAMOND_INFUSED_LEGGINGS = register(create("diamond_infused_leggings"), Item::new, new Item.Properties().durability(495));
+	public static final Item DIAMOND_INFUSED_BOOTS = register(create("diamond_infused_boots"), Item::new, new Item.Properties().durability(429));
+
+	public static final Item NETHERITE_FORGED_HELMET = register(create("netherite_forged_helmet"), Item::new, new Item.Properties().durability(407).fireResistant());
+	public static final Item NETHERITE_FORGED_CHESTPLATE = register(create("netherite_forged_chestplate"), Item::new, new Item.Properties().durability(592).fireResistant());
+	public static final Item NETHERITE_FORGED_LEGGINGS = register(create("netherite_forged_leggings"), Item::new, new Item.Properties().durability(555).fireResistant());
+	public static final Item NETHERITE_FORGED_BOOTS = register(create("netherite_forged_boots"), Item::new, new Item.Properties().durability(481).fireResistant());
+
 	// Molds & Guide
 	public static final Item WEAPON_MOLD = register(create("weapon_mold"), Item::new, new Item.Properties());
 	public static final Item MECHANICAL_MOLD = register(create("mechanical_mold"), Item::new, new Item.Properties());
 	public static final Item TOOL_MOLD = register(create("tool_mold"), Item::new, new Item.Properties());
+	public static final Item ARMOR_MOLD = register(create("armor_mold"), Item::new, new Item.Properties());
 	public static final Item COATED_ARSENAL_GUIDE = register(create("coated_arsenal_guide"), CoatedArsenalGuideItem::new, new Item.Properties().stacksTo(1));
 
 	public static void initialize() {
@@ -149,6 +176,26 @@ public class ModItems {
 					entries.accept(GOLD_GILDED_DAGGER);
 					entries.accept(DIAMOND_INFUSED_DAGGER);
 					entries.accept(NETHERITE_FORGED_DAGGER);
+					entries.accept(STONE_CLAD_HELMET);
+					entries.accept(IRON_COATED_HELMET);
+					entries.accept(GOLD_GILDED_HELMET);
+					entries.accept(DIAMOND_INFUSED_HELMET);
+					entries.accept(NETHERITE_FORGED_HELMET);
+					entries.accept(STONE_CLAD_CHESTPLATE);
+					entries.accept(IRON_COATED_CHESTPLATE);
+					entries.accept(GOLD_GILDED_CHESTPLATE);
+					entries.accept(DIAMOND_INFUSED_CHESTPLATE);
+					entries.accept(NETHERITE_FORGED_CHESTPLATE);
+					entries.accept(STONE_CLAD_LEGGINGS);
+					entries.accept(IRON_COATED_LEGGINGS);
+					entries.accept(GOLD_GILDED_LEGGINGS);
+					entries.accept(DIAMOND_INFUSED_LEGGINGS);
+					entries.accept(NETHERITE_FORGED_LEGGINGS);
+					entries.accept(STONE_CLAD_BOOTS);
+					entries.accept(IRON_COATED_BOOTS);
+					entries.accept(GOLD_GILDED_BOOTS);
+					entries.accept(DIAMOND_INFUSED_BOOTS);
+					entries.accept(NETHERITE_FORGED_BOOTS);
 				});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
 				.register(entries -> {
@@ -179,6 +226,7 @@ public class ModItems {
 					entries.accept(WEAPON_MOLD);
 					entries.accept(MECHANICAL_MOLD);
 					entries.accept(TOOL_MOLD);
+					entries.accept(ARMOR_MOLD);
 					entries.accept(COATED_ARSENAL_GUIDE);
 				});
 	}
