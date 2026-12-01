@@ -1,6 +1,8 @@
 package com.hoid.weaponsreworked.block.entity;
 
+import com.hoid.weaponsreworked.block.MelterBlock;
 import com.hoid.weaponsreworked.block.MoldBlock;
+import com.hoid.weaponsreworked.block.PipeBlock;
 import com.hoid.weaponsreworked.item.ModItems;
 import com.hoid.weaponsreworked.recipe.CoatingRecipe;
 import com.hoid.weaponsreworked.recipe.CoatingRecipeInput;
@@ -37,6 +39,11 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 import org.jetbrains.annotations.Nullable;
+
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Set;
 
 public class MoldBlockEntity extends BlockEntity implements WorldlyContainer {
 
@@ -95,16 +102,8 @@ public class MoldBlockEntity extends BlockEntity implements WorldlyContainer {
 				meltProgress++;
 				lit = true;
 
-				// Melting particles & sounds
-				if (serverLevel.getRandom().nextFloat() < 0.4f) {
-					serverLevel.sendParticles(ParticleTypes.SMOKE, worldPosition.getX() + 0.5, worldPosition.getY() + 1.2, worldPosition.getZ() + 0.5, 1, 0.1, 0.1, 0.1, 0.02);
-				}
-				if (serverLevel.getRandom().nextFloat() < 0.15f) {
-					serverLevel.sendParticles(ParticleTypes.FLAME, worldPosition.getX() + 0.5, worldPosition.getY() + 1.1, worldPosition.getZ() + 0.5, 1, 0.05, 0.05, 0.05, 0.01);
-				}
-				if (meltProgress % 10 == 0) {
-					serverLevel.playSound(null, worldPosition, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.5f, 1.0f);
-				}
+				// Melting particles & sounds at mold and connected melters
+				spawnMeltingEffects(serverLevel);
 
 				if (meltProgress >= MELT_TIME) {
 					moltenMaterial = items.get(SLOT_MATERIAL).copy();
@@ -147,6 +146,42 @@ public class MoldBlockEntity extends BlockEntity implements WorldlyContainer {
 			level.setBlock(worldPosition, s2.setValue(MoldBlock.POURING, pouring), 3);
 		}
 		setChanged();
+	}
+
+	private void spawnMeltingEffects(ServerLevel serverLevel) {
+		if (serverLevel.getRandom().nextFloat() < 0.4f) {
+			serverLevel.sendParticles(ParticleTypes.SMOKE, worldPosition.getX() + 0.5, worldPosition.getY() + 1.2, worldPosition.getZ() + 0.5, 1, 0.1, 0.1, 0.1, 0.02);
+		}
+		if (serverLevel.getRandom().nextFloat() < 0.15f) {
+			serverLevel.sendParticles(ParticleTypes.FLAME, worldPosition.getX() + 0.5, worldPosition.getY() + 1.1, worldPosition.getZ() + 0.5, 1, 0.05, 0.05, 0.05, 0.01);
+		}
+		if (meltProgress % 10 == 0) {
+			serverLevel.playSound(null, worldPosition, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.5f, 1.0f);
+		}
+
+		Set<BlockPos> visited = new HashSet<>();
+		Queue<BlockPos> queue = new LinkedList<>();
+		queue.add(worldPosition);
+		visited.add(worldPosition);
+		int guard = 0;
+		while (!queue.isEmpty() && guard++ < 32) {
+			BlockPos cur = queue.poll();
+			for (Direction d : Direction.values()) {
+				BlockPos next = cur.relative(d);
+				if (visited.contains(next)) continue;
+				visited.add(next);
+				BlockState st = serverLevel.getBlockState(next);
+				if (st.getBlock() instanceof MelterBlock) {
+					serverLevel.sendParticles(ParticleTypes.SMOKE, next.getX() + 0.5, next.getY() + 1.1, next.getZ() + 0.5, 1, 0.1, 0.1, 0.1, 0.02);
+					serverLevel.sendParticles(ParticleTypes.FLAME, next.getX() + 0.5, next.getY() + 1.0, next.getZ() + 0.5, 1, 0.05, 0.05, 0.05, 0.01);
+					if (meltProgress % 10 == 0) {
+						serverLevel.playSound(null, next, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.5f, 1.0f);
+					}
+				} else if (st.getBlock() instanceof PipeBlock) {
+					queue.add(next);
+				}
+			}
+		}
 	}
 
 	public boolean hasValidRecipe() {
