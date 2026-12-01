@@ -1,0 +1,8 @@
+{
+  "type": "weaponsreworked:coating",
+  "required_mold": "weaponsreworked:weapon_mold",
+  "base_item": "weaponsreworked:stone_clad_mace",
+  "molten_material": "minecraft:iron_ingot",
+  "min_heat_tier": 1,
+  "result": {"id": "weaponsreworked:iron_coated_mace"}
+}

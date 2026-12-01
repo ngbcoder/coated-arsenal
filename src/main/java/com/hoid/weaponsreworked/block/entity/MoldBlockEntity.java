@@ -212,7 +212,7 @@ public class MoldBlockEntity extends BlockEntity implements WorldlyContainer {
 		int requiredHeat = isDiamond ? 2 : (isNetherite ? 3 : 1);
 		if (moltenHeat < requiredHeat) return ItemStack.EMPTY;
 
-		// Weapon mold
+		// Weapon mold (Swords, Tridents, Maces, Spears, Daggers)
 		if (moldItem == ModItems.WEAPON_MOLD) {
 			if (baseItem == Items.WOODEN_SWORD && isStone) return new ItemStack(ModItems.STONE_CLAD_SWORD);
 			if (baseItem == ModItems.STONE_CLAD_SWORD && isIron) return new ItemStack(ModItems.IRON_COATED_SWORD);
@@ -225,31 +225,49 @@ public class MoldBlockEntity extends BlockEntity implements WorldlyContainer {
 			if (baseItem == ModItems.IRON_COATED_TRIDENT && isGold) return new ItemStack(ModItems.GOLD_GILDED_TRIDENT);
 			if (baseItem == ModItems.GOLD_GILDED_TRIDENT && isDiamond) return new ItemStack(ModItems.DIAMOND_INFUSED_TRIDENT);
 			if (baseItem == ModItems.DIAMOND_INFUSED_TRIDENT && isNetherite) return new ItemStack(ModItems.NETHERITE_FORGED_TRIDENT);
+
+			if (baseItem == Items.MACE && isStone) return new ItemStack(ModItems.STONE_CLAD_MACE);
+			if (baseItem == ModItems.STONE_CLAD_MACE && isIron) return new ItemStack(ModItems.IRON_COATED_MACE);
+			if (baseItem == ModItems.IRON_COATED_MACE && isGold) return new ItemStack(ModItems.GOLD_GILDED_MACE);
+			if (baseItem == ModItems.GOLD_GILDED_MACE && isDiamond) return new ItemStack(ModItems.DIAMOND_INFUSED_MACE);
+			if (baseItem == ModItems.DIAMOND_INFUSED_MACE && isNetherite) return new ItemStack(ModItems.NETHERITE_FORGED_MACE);
+
+			if (baseItem == Items.BONE && isStone) return new ItemStack(ModItems.STONE_CLAD_SPEAR);
+			if (baseItem == ModItems.STONE_CLAD_SPEAR && isIron) return new ItemStack(ModItems.IRON_COATED_SPEAR);
+			if (baseItem == ModItems.IRON_COATED_SPEAR && isGold) return new ItemStack(ModItems.GOLD_GILDED_SPEAR);
+			if (baseItem == ModItems.GOLD_GILDED_SPEAR && isDiamond) return new ItemStack(ModItems.DIAMOND_INFUSED_SPEAR);
+			if (baseItem == ModItems.DIAMOND_INFUSED_SPEAR && isNetherite) return new ItemStack(ModItems.NETHERITE_FORGED_SPEAR);
+
+			if (baseItem == Items.STICK && isStone) return new ItemStack(ModItems.STONE_CLAD_DAGGER);
+			if (baseItem == ModItems.STONE_CLAD_DAGGER && isIron) return new ItemStack(ModItems.IRON_COATED_DAGGER);
+			if (baseItem == ModItems.IRON_COATED_DAGGER && isGold) return new ItemStack(ModItems.GOLD_GILDED_DAGGER);
+			if (baseItem == ModItems.GOLD_GILDED_DAGGER && isDiamond) return new ItemStack(ModItems.DIAMOND_INFUSED_DAGGER);
+			if (baseItem == ModItems.DIAMOND_INFUSED_DAGGER && isNetherite) return new ItemStack(ModItems.NETHERITE_FORGED_DAGGER);
 		}
 
 		// Tool mold
 		if (moldItem == ModItems.TOOL_MOLD) {
 			if (baseItem == Items.WOODEN_PICKAXE && isStone) return new ItemStack(ModItems.STONE_CLAD_PICKAXE);
 			if (baseItem == ModItems.STONE_CLAD_PICKAXE && isIron) return new ItemStack(ModItems.IRON_COATED_PICKAXE);
-			if (baseItem == ModItems.STONE_CLAD_PICKAXE && isGold) return new ItemStack(ModItems.GOLD_GILDED_PICKAXE);
+			if (baseItem == ModItems.IRON_COATED_PICKAXE && isGold) return new ItemStack(ModItems.GOLD_GILDED_PICKAXE);
 			if (baseItem == ModItems.GOLD_GILDED_PICKAXE && isDiamond) return new ItemStack(ModItems.DIAMOND_INFUSED_PICKAXE);
 			if (baseItem == ModItems.DIAMOND_INFUSED_PICKAXE && isNetherite) return new ItemStack(ModItems.NETHERITE_FORGED_PICKAXE);
 
 			if (baseItem == Items.WOODEN_SHOVEL && isStone) return new ItemStack(ModItems.STONE_CLAD_SHOVEL);
 			if (baseItem == ModItems.STONE_CLAD_SHOVEL && isIron) return new ItemStack(ModItems.IRON_COATED_SHOVEL);
-			if (baseItem == ModItems.STONE_CLAD_SHOVEL && isGold) return new ItemStack(ModItems.GOLD_GILDED_SHOVEL);
+			if (baseItem == ModItems.IRON_COATED_SHOVEL && isGold) return new ItemStack(ModItems.GOLD_GILDED_SHOVEL);
 			if (baseItem == ModItems.GOLD_GILDED_SHOVEL && isDiamond) return new ItemStack(ModItems.DIAMOND_INFUSED_SHOVEL);
 			if (baseItem == ModItems.DIAMOND_INFUSED_SHOVEL && isNetherite) return new ItemStack(ModItems.NETHERITE_FORGED_SHOVEL);
 
 			if (baseItem == Items.WOODEN_AXE && isStone) return new ItemStack(ModItems.STONE_CLAD_AXE);
 			if (baseItem == ModItems.STONE_CLAD_AXE && isIron) return new ItemStack(ModItems.IRON_COATED_AXE);
-			if (baseItem == ModItems.STONE_CLAD_AXE && isGold) return new ItemStack(ModItems.GOLD_GILDED_AXE);
+			if (baseItem == ModItems.IRON_COATED_AXE && isGold) return new ItemStack(ModItems.GOLD_GILDED_AXE);
 			if (baseItem == ModItems.GOLD_GILDED_AXE && isDiamond) return new ItemStack(ModItems.DIAMOND_INFUSED_AXE);
 			if (baseItem == ModItems.DIAMOND_INFUSED_AXE && isNetherite) return new ItemStack(ModItems.NETHERITE_FORGED_AXE);
 
 			if (baseItem == Items.WOODEN_HOE && isStone) return new ItemStack(ModItems.STONE_CLAD_HOE);
 			if (baseItem == ModItems.STONE_CLAD_HOE && isIron) return new ItemStack(ModItems.IRON_COATED_HOE);
-			if (baseItem == ModItems.STONE_CLAD_HOE && isGold) return new ItemStack(ModItems.GOLD_GILDED_HOE);
+			if (baseItem == ModItems.IRON_COATED_HOE && isGold) return new ItemStack(ModItems.GOLD_GILDED_HOE);
 			if (baseItem == ModItems.GOLD_GILDED_HOE && isDiamond) return new ItemStack(ModItems.DIAMOND_INFUSED_HOE);
 			if (baseItem == ModItems.DIAMOND_INFUSED_HOE && isNetherite) return new ItemStack(ModItems.NETHERITE_FORGED_HOE);
 		}
@@ -383,12 +401,15 @@ public class MoldBlockEntity extends BlockEntity implements WorldlyContainer {
 	private boolean isBaseItem(ItemStack stack) {
 		String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
 		return id.contains("sword") || id.contains("trident") || id.contains("piston")
-				|| id.contains("pickaxe") || id.contains("shovel") || id.contains("axe") || id.contains("hoe");
+				|| id.contains("pickaxe") || id.contains("shovel") || id.contains("axe") || id.contains("hoe")
+				|| id.contains("mace") || id.contains("bone") || id.contains("stick");
 	}
+
 	private boolean isFuel(ItemStack stack) {
 		Item it = stack.getItem();
 		return it == Items.COAL || it == Items.CHARCOAL || it == Items.BLAZE_POWDER || it == Items.LAVA_BUCKET;
 	}
+
 	private boolean isMaterial(ItemStack stack) {
 		Item it = stack.getItem();
 		return it == Items.COBBLESTONE || it == Items.STONE || it == Items.IRON_INGOT || it == Items.GOLD_INGOT

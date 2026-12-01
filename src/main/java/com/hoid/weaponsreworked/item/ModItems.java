@@ -8,6 +8,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TridentItem;
 
@@ -65,6 +66,27 @@ public class ModItems {
 	public static final Item DIAMOND_INFUSED_TRIDENT = register(create("diamond_infused_trident"), TridentItem::new, new Item.Properties().durability(250));
 	public static final Item NETHERITE_FORGED_TRIDENT = register(create("netherite_forged_trident"), TridentItem::new, new Item.Properties().durability(250).fireResistant());
 
+	// Maces
+	public static final Item STONE_CLAD_MACE = register(create("stone_clad_mace"), MaceItem::new, new Item.Properties().durability(250));
+	public static final Item IRON_COATED_MACE = register(create("iron_coated_mace"), MaceItem::new, new Item.Properties().durability(500));
+	public static final Item GOLD_GILDED_MACE = register(create("gold_gilded_mace"), MaceItem::new, new Item.Properties().durability(100));
+	public static final Item DIAMOND_INFUSED_MACE = register(create("diamond_infused_mace"), MaceItem::new, new Item.Properties().durability(1561));
+	public static final Item NETHERITE_FORGED_MACE = register(create("netherite_forged_mace"), MaceItem::new, new Item.Properties().durability(2031).fireResistant());
+
+	// Spears
+	public static final Item STONE_CLAD_SPEAR = register(create("stone_clad_spear"), TridentItem::new, new Item.Properties().durability(250));
+	public static final Item IRON_COATED_SPEAR = register(create("iron_coated_spear"), TridentItem::new, new Item.Properties().durability(300));
+	public static final Item GOLD_GILDED_SPEAR = register(create("gold_gilded_spear"), TridentItem::new, new Item.Properties().durability(120));
+	public static final Item DIAMOND_INFUSED_SPEAR = register(create("diamond_infused_spear"), TridentItem::new, new Item.Properties().durability(1200));
+	public static final Item NETHERITE_FORGED_SPEAR = register(create("netherite_forged_spear"), TridentItem::new, new Item.Properties().durability(1600).fireResistant());
+
+	// Daggers
+	public static final Item STONE_CLAD_DAGGER = register(create("stone_clad_dagger"), Item::new, new Item.Properties().sword(STONE_CLAD, 1.5f, -1.8f));
+	public static final Item IRON_COATED_DAGGER = register(create("iron_coated_dagger"), Item::new, new Item.Properties().sword(IRON_COATED, 2.0f, -1.8f));
+	public static final Item GOLD_GILDED_DAGGER = register(create("gold_gilded_dagger"), Item::new, new Item.Properties().sword(GOLD_GILDED, 1.5f, -1.6f));
+	public static final Item DIAMOND_INFUSED_DAGGER = register(create("diamond_infused_dagger"), Item::new, new Item.Properties().sword(DIAMOND_INFUSED, 2.5f, -1.8f));
+	public static final Item NETHERITE_FORGED_DAGGER = register(create("netherite_forged_dagger"), Item::new, new Item.Properties().sword(NETHERITE_FORGED, 3.0f, -1.8f).fireResistant());
+
 	// Pickaxes
 	public static final Item STONE_CLAD_PICKAXE = register(create("stone_clad_pickaxe"), Item::new, new Item.Properties().pickaxe(STONE_CLAD, 1.0f, -2.8f));
 	public static final Item IRON_COATED_PICKAXE = register(create("iron_coated_pickaxe"), Item::new, new Item.Properties().pickaxe(IRON_COATED, 1.0f, -2.8f));
@@ -112,6 +134,21 @@ public class ModItems {
 					entries.accept(GOLD_GILDED_TRIDENT);
 					entries.accept(DIAMOND_INFUSED_TRIDENT);
 					entries.accept(NETHERITE_FORGED_TRIDENT);
+					entries.accept(STONE_CLAD_MACE);
+					entries.accept(IRON_COATED_MACE);
+					entries.accept(GOLD_GILDED_MACE);
+					entries.accept(DIAMOND_INFUSED_MACE);
+					entries.accept(NETHERITE_FORGED_MACE);
+					entries.accept(STONE_CLAD_SPEAR);
+					entries.accept(IRON_COATED_SPEAR);
+					entries.accept(GOLD_GILDED_SPEAR);
+					entries.accept(DIAMOND_INFUSED_SPEAR);
+					entries.accept(NETHERITE_FORGED_SPEAR);
+					entries.accept(STONE_CLAD_DAGGER);
+					entries.accept(IRON_COATED_DAGGER);
+					entries.accept(GOLD_GILDED_DAGGER);
+					entries.accept(DIAMOND_INFUSED_DAGGER);
+					entries.accept(NETHERITE_FORGED_DAGGER);
 				});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
 				.register(entries -> {

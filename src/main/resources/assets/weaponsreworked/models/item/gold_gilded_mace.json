@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "weaponsreworked:item/gold_gilded_mace"
+  }
+}
