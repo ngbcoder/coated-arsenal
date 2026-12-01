@@ -93,10 +93,11 @@ public class ModItems {
 	public static final Item DIAMOND_INFUSED_HOE = register(create("diamond_infused_hoe"), Item::new, new Item.Properties().hoe(DIAMOND_INFUSED, 0.0f, 0.0f));
 	public static final Item NETHERITE_FORGED_HOE = register(create("netherite_forged_hoe"), Item::new, new Item.Properties().hoe(NETHERITE_FORGED, 0.0f, 0.0f).fireResistant());
 
-	// Molds
+	// Molds & Guide
 	public static final Item WEAPON_MOLD = register(create("weapon_mold"), Item::new, new Item.Properties());
 	public static final Item MECHANICAL_MOLD = register(create("mechanical_mold"), Item::new, new Item.Properties());
 	public static final Item TOOL_MOLD = register(create("tool_mold"), Item::new, new Item.Properties());
+	public static final Item COATED_ARSENAL_GUIDE = register(create("coated_arsenal_guide"), CoatedArsenalGuideItem::new, new Item.Properties().stacksTo(1));
 
 	public static void initialize() {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
@@ -134,12 +135,14 @@ public class ModItems {
 					entries.accept(GOLD_GILDED_HOE);
 					entries.accept(DIAMOND_INFUSED_HOE);
 					entries.accept(NETHERITE_FORGED_HOE);
+					entries.accept(COATED_ARSENAL_GUIDE);
 				});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
 				.register(entries -> {
 					entries.accept(WEAPON_MOLD);
 					entries.accept(MECHANICAL_MOLD);
 					entries.accept(TOOL_MOLD);
+					entries.accept(COATED_ARSENAL_GUIDE);
 				});
 	}
 }
