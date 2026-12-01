@@ -78,7 +78,7 @@
 - [x] Implement obsidian push (netherite)
 - [x] Sticky piston conversion via slime/honey (right-click)
 - [x] Register coated sticky piston blocks + items + creative tab
-- [x] Register coated piston blocks + items + creative tab
+- [x] Register coated blocks + items + creative tab
 - [x] Commit + push
 
 ## M7 — Rendering, Particles, Sounds
@@ -130,14 +130,14 @@
 - [x] Commit + push
 
 ## M12 — Coated Armor
-- [ ] Register coated helmet/chestplate/leggings/boots for all 5 tiers
-- [ ] Create armor material definitions (defense, toughness, knockback resistance, enchantability)
-- [ ] Add armor textures (layer_1/layer_2) per tier
-- [ ] Add armor mold item (armor_mold) and mechanical? reuse mold
-- [ ] Add coating recipes (armor_mold) for all tiers x slots
-- [ ] Disable vanilla tiered armor recipes
-- [ ] Durability/enchantment transfer on cast
-- [ ] Commit + push
+- [x] Register coated helmet/chestplate/leggings/boots for all 5 tiers
+- [x] Create armor items and Armor Forge custom station
+- [x] Add armor textures and model JSONs per tier
+- [x] Register `armor_mold` item
+- [x] Add coating recipes (`armor_mold`) for all tiers x slots
+- [x] Disable vanilla tiered armor recipes (via recipe overrides)
+- [x] Durability/enchantment transfer on cast
+- [x] Commit + push
 
 ## M13 — Per-Tier Special Abilities
 - [ ] Stone-Clad: explosion resistance / knockback resistance
