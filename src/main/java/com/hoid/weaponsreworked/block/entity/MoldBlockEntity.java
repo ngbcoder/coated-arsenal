@@ -68,6 +68,13 @@ public class MoldBlockEntity extends BlockEntity implements WorldlyContainer {
 	public ItemStack getMoltenMaterial() { return moltenMaterial; }
 	public ItemStack getBaseItem() { return items.get(SLOT_BASE); }
 
+	public void receiveMolten(ItemStack material, int heat) {
+		this.moltenMaterial = material;
+		this.moltenHeat = heat;
+		this.moltenReady = true;
+		setChanged();
+	}
+
 	private static final int MELT_TIME = 60;
 	private static final int POUR_TIME = 40;
 
