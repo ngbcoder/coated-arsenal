@@ -11,9 +11,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TridentItem;
 
+import java.util.function.Function;
+
 public class ModItems {
 
-	// Custom tool materials mirroring vanilla tiers.
 	public static final ToolMaterial STONE_CLAD = new ToolMaterial(
 			ToolMaterial.STONE.incorrectBlocksForDrops(),
 			131, 4.0f, 1.0f, 5,
@@ -44,97 +45,58 @@ public class ModItems {
 		return ResourceKey.create(Registries.ITEM, CoatedArsenalMod.id(name));
 	}
 
-	public static Item register(ResourceKey<Item> itemKey, java.util.function.Function<Item.Properties, Item> itemFactory, Item.Properties settings) {
+	public static Item register(ResourceKey<Item> itemKey, Function<Item.Properties, Item> itemFactory, Item.Properties settings) {
 		Item item = itemFactory.apply(settings.setId(itemKey));
 		Registry.register(BuiltInRegistries.ITEM, itemKey, item);
 		return item;
 	}
 
-	public static final ResourceKey<Item> STONE_CLAD_SWORD_KEY = create("stone_clad_sword");
-	public static final Item STONE_CLAD_SWORD = register(
-			STONE_CLAD_SWORD_KEY,
-			Item::new,
-			new Item.Properties().sword(STONE_CLAD, 3.0f, -2.4f)
-	);
+	// Swords
+	public static final Item STONE_CLAD_SWORD = register(create("stone_clad_sword"), Item::new, new Item.Properties().sword(STONE_CLAD, 3.0f, -2.4f));
+	public static final Item IRON_COATED_SWORD = register(create("iron_coated_sword"), Item::new, new Item.Properties().sword(IRON_COATED, 3.0f, -2.4f));
+	public static final Item GOLD_GILDED_SWORD = register(create("gold_gilded_sword"), Item::new, new Item.Properties().sword(GOLD_GILDED, 3.0f, -2.4f));
+	public static final Item DIAMOND_INFUSED_SWORD = register(create("diamond_infused_sword"), Item::new, new Item.Properties().sword(DIAMOND_INFUSED, 3.0f, -2.4f));
+	public static final Item NETHERITE_FORGED_SWORD = register(create("netherite_forged_sword"), Item::new, new Item.Properties().sword(NETHERITE_FORGED, 3.0f, -2.4f).fireResistant());
 
-	public static final ResourceKey<Item> IRON_COATED_SWORD_KEY = create("iron_coated_sword");
-	public static final Item IRON_COATED_SWORD = register(
-			IRON_COATED_SWORD_KEY,
-			Item::new,
-			new Item.Properties().sword(IRON_COATED, 3.0f, -2.4f)
-	);
+	// Tridents
+	public static final Item STONE_CLAD_TRIDENT = register(create("stone_clad_trident"), TridentItem::new, new Item.Properties().durability(250));
+	public static final Item IRON_COATED_TRIDENT = register(create("iron_coated_trident"), TridentItem::new, new Item.Properties().durability(250));
+	public static final Item GOLD_GILDED_TRIDENT = register(create("gold_gilded_trident"), TridentItem::new, new Item.Properties().durability(250));
+	public static final Item DIAMOND_INFUSED_TRIDENT = register(create("diamond_infused_trident"), TridentItem::new, new Item.Properties().durability(250));
+	public static final Item NETHERITE_FORGED_TRIDENT = register(create("netherite_forged_trident"), TridentItem::new, new Item.Properties().durability(250).fireResistant());
 
-	public static final ResourceKey<Item> GOLD_GILDED_SWORD_KEY = create("gold_gilded_sword");
-	public static final Item GOLD_GILDED_SWORD = register(
-			GOLD_GILDED_SWORD_KEY,
-			Item::new,
-			new Item.Properties().sword(GOLD_GILDED, 3.0f, -2.4f)
-	);
+	// Pickaxes
+	public static final Item STONE_CLAD_PICKAXE = register(create("stone_clad_pickaxe"), Item::new, new Item.Properties().pickaxe(STONE_CLAD, 1.0f, -2.8f));
+	public static final Item IRON_COATED_PICKAXE = register(create("iron_coated_pickaxe"), Item::new, new Item.Properties().pickaxe(IRON_COATED, 1.0f, -2.8f));
+	public static final Item GOLD_GILDED_PICKAXE = register(create("gold_gilded_pickaxe"), Item::new, new Item.Properties().pickaxe(GOLD_GILDED, 1.0f, -2.8f));
+	public static final Item DIAMOND_INFUSED_PICKAXE = register(create("diamond_infused_pickaxe"), Item::new, new Item.Properties().pickaxe(DIAMOND_INFUSED, 1.0f, -2.8f));
+	public static final Item NETHERITE_FORGED_PICKAXE = register(create("netherite_forged_pickaxe"), Item::new, new Item.Properties().pickaxe(NETHERITE_FORGED, 1.0f, -2.8f).fireResistant());
 
-	public static final ResourceKey<Item> DIAMOND_INFUSED_SWORD_KEY = create("diamond_infused_sword");
-	public static final Item DIAMOND_INFUSED_SWORD = register(
-			DIAMOND_INFUSED_SWORD_KEY,
-			Item::new,
-			new Item.Properties().sword(DIAMOND_INFUSED, 3.0f, -2.4f)
-	);
+	// Shovels
+	public static final Item STONE_CLAD_SHOVEL = register(create("stone_clad_shovel"), Item::new, new Item.Properties().shovel(STONE_CLAD, 1.5f, -3.0f));
+	public static final Item IRON_COATED_SHOVEL = register(create("iron_coated_shovel"), Item::new, new Item.Properties().shovel(IRON_COATED, 1.5f, -3.0f));
+	public static final Item GOLD_GILDED_SHOVEL = register(create("gold_gilded_shovel"), Item::new, new Item.Properties().shovel(GOLD_GILDED, 1.5f, -3.0f));
+	public static final Item DIAMOND_INFUSED_SHOVEL = register(create("diamond_infused_shovel"), Item::new, new Item.Properties().shovel(DIAMOND_INFUSED, 1.5f, -3.0f));
+	public static final Item NETHERITE_FORGED_SHOVEL = register(create("netherite_forged_shovel"), Item::new, new Item.Properties().shovel(NETHERITE_FORGED, 1.5f, -3.0f).fireResistant());
 
-	public static final ResourceKey<Item> NETHERITE_FORGED_SWORD_KEY = create("netherite_forged_sword");
-	public static final Item NETHERITE_FORGED_SWORD = register(
-			NETHERITE_FORGED_SWORD_KEY,
-			Item::new,
-			new Item.Properties().sword(NETHERITE_FORGED, 3.0f, -2.4f).fireResistant()
-	);
+	// Axes
+	public static final Item STONE_CLAD_AXE = register(create("stone_clad_axe"), Item::new, new Item.Properties().axe(STONE_CLAD, 7.0f, -3.2f));
+	public static final Item IRON_COATED_AXE = register(create("iron_coated_axe"), Item::new, new Item.Properties().axe(IRON_COATED, 6.0f, -3.1f));
+	public static final Item GOLD_GILDED_AXE = register(create("gold_gilded_axe"), Item::new, new Item.Properties().axe(GOLD_GILDED, 6.0f, -3.0f));
+	public static final Item DIAMOND_INFUSED_AXE = register(create("diamond_infused_axe"), Item::new, new Item.Properties().axe(DIAMOND_INFUSED, 5.0f, -3.0f));
+	public static final Item NETHERITE_FORGED_AXE = register(create("netherite_forged_axe"), Item::new, new Item.Properties().axe(NETHERITE_FORGED, 5.0f, -3.0f).fireResistant());
+
+	// Hoes
+	public static final Item STONE_CLAD_HOE = register(create("stone_clad_hoe"), Item::new, new Item.Properties().hoe(STONE_CLAD, -1.0f, -2.0f));
+	public static final Item IRON_COATED_HOE = register(create("iron_coated_hoe"), Item::new, new Item.Properties().hoe(IRON_COATED, -2.0f, -1.0f));
+	public static final Item GOLD_GILDED_HOE = register(create("gold_gilded_hoe"), Item::new, new Item.Properties().hoe(GOLD_GILDED, 0.0f, -3.0f));
+	public static final Item DIAMOND_INFUSED_HOE = register(create("diamond_infused_hoe"), Item::new, new Item.Properties().hoe(DIAMOND_INFUSED, 0.0f, 0.0f));
+	public static final Item NETHERITE_FORGED_HOE = register(create("netherite_forged_hoe"), Item::new, new Item.Properties().hoe(NETHERITE_FORGED, 0.0f, 0.0f).fireResistant());
 
 	// Molds
-	public static final ResourceKey<Item> WEAPON_MOLD_KEY = create("weapon_mold");
-	public static final Item WEAPON_MOLD = register(
-			WEAPON_MOLD_KEY,
-			Item::new,
-			new Item.Properties()
-	);
-
-	public static final ResourceKey<Item> MECHANICAL_MOLD_KEY = create("mechanical_mold");
-	public static final Item MECHANICAL_MOLD = register(
-			MECHANICAL_MOLD_KEY,
-			Item::new,
-			new Item.Properties()
-	);
-
-	// Coated tridents
-	public static final ResourceKey<Item> STONE_CLAD_TRIDENT_KEY = create("stone_clad_trident");
-	public static final Item STONE_CLAD_TRIDENT = register(
-			STONE_CLAD_TRIDENT_KEY,
-			TridentItem::new,
-			new Item.Properties().durability(250)
-	);
-
-	public static final ResourceKey<Item> IRON_COATED_TRIDENT_KEY = create("iron_coated_trident");
-	public static final Item IRON_COATED_TRIDENT = register(
-			IRON_COATED_TRIDENT_KEY,
-			TridentItem::new,
-			new Item.Properties().durability(250)
-	);
-
-	public static final ResourceKey<Item> GOLD_GILDED_TRIDENT_KEY = create("gold_gilded_trident");
-	public static final Item GOLD_GILDED_TRIDENT = register(
-			GOLD_GILDED_TRIDENT_KEY,
-			TridentItem::new,
-			new Item.Properties().durability(250)
-	);
-
-	public static final ResourceKey<Item> DIAMOND_INFUSED_TRIDENT_KEY = create("diamond_infused_trident");
-	public static final Item DIAMOND_INFUSED_TRIDENT = register(
-			DIAMOND_INFUSED_TRIDENT_KEY,
-			TridentItem::new,
-			new Item.Properties().durability(250)
-	);
-
-	public static final ResourceKey<Item> NETHERITE_FORGED_TRIDENT_KEY = create("netherite_forged_trident");
-	public static final Item NETHERITE_FORGED_TRIDENT = register(
-			NETHERITE_FORGED_TRIDENT_KEY,
-			TridentItem::new,
-			new Item.Properties().durability(250).fireResistant()
-	);
+	public static final Item WEAPON_MOLD = register(create("weapon_mold"), Item::new, new Item.Properties());
+	public static final Item MECHANICAL_MOLD = register(create("mechanical_mold"), Item::new, new Item.Properties());
+	public static final Item TOOL_MOLD = register(create("tool_mold"), Item::new, new Item.Properties());
 
 	public static void initialize() {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
@@ -150,10 +112,34 @@ public class ModItems {
 					entries.accept(DIAMOND_INFUSED_TRIDENT);
 					entries.accept(NETHERITE_FORGED_TRIDENT);
 				});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+				.register(entries -> {
+					entries.accept(STONE_CLAD_PICKAXE);
+					entries.accept(IRON_COATED_PICKAXE);
+					entries.accept(GOLD_GILDED_PICKAXE);
+					entries.accept(DIAMOND_INFUSED_PICKAXE);
+					entries.accept(NETHERITE_FORGED_PICKAXE);
+					entries.accept(STONE_CLAD_SHOVEL);
+					entries.accept(IRON_COATED_SHOVEL);
+					entries.accept(GOLD_GILDED_SHOVEL);
+					entries.accept(DIAMOND_INFUSED_SHOVEL);
+					entries.accept(NETHERITE_FORGED_SHOVEL);
+					entries.accept(STONE_CLAD_AXE);
+					entries.accept(IRON_COATED_AXE);
+					entries.accept(GOLD_GILDED_AXE);
+					entries.accept(DIAMOND_INFUSED_AXE);
+					entries.accept(NETHERITE_FORGED_AXE);
+					entries.accept(STONE_CLAD_HOE);
+					entries.accept(IRON_COATED_HOE);
+					entries.accept(GOLD_GILDED_HOE);
+					entries.accept(DIAMOND_INFUSED_HOE);
+					entries.accept(NETHERITE_FORGED_HOE);
+				});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
 				.register(entries -> {
 					entries.accept(WEAPON_MOLD);
 					entries.accept(MECHANICAL_MOLD);
+					entries.accept(TOOL_MOLD);
 				});
 	}
 }

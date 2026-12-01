@@ -1,16 +1,33 @@
 package com.hoid.weaponsreworked.client.render;
 
+import com.hoid.weaponsreworked.block.entity.CastingStationBlockEntity;
 import com.hoid.weaponsreworked.block.entity.MoldBlockEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
-public class CastingStationRenderer implements BlockEntityRenderer<com.hoid.weaponsreworked.block.entity.MoldBlockEntity, CastingStationRenderer.State> {
+public class CastingStationRenderer<T extends BlockEntity> implements BlockEntityRenderer<T, CastingStationRenderer.State> {
 
 	public static class State extends BlockEntityRenderState {
 		public Component text = Component.empty();
+		public boolean moltenReady = false;
+		public boolean melting = false;
+		public boolean pouring = false;
+		public boolean readyToExtract = false;
+		public final ItemStackRenderState baseItemState = new ItemStackRenderState();
+		public final ItemStackRenderState moltenItemState = new ItemStackRenderState();
 	}
 
 	private final BlockEntityRendererProvider.Context context;
@@ -25,11 +42,37 @@ public class CastingStationRenderer implements BlockEntityRenderer<com.hoid.weap
 	}
 
 	@Override
-	public void extractRenderState(com.hoid.weaponsreworked.block.entity.MoldBlockEntity be, State state, float partialTick, Vec3 cameraPos, net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay crumbling) {
+	public void extractRenderState(T be, State state, float partialTick, Vec3 cameraPos, ModelFeatureRenderer.CrumblingOverlay crumbling) {
 		BlockEntityRenderState.extractBase(be, state, crumbling);
-		boolean moltenReady = be.isMoltenReady();
-		int meltProgress = be.getMeltProgress();
-		boolean readyToExtract = be.isReadyToExtract();
+
+		boolean moltenReady = false;
+		int meltProgress = 0;
+		boolean readyToExtract = false;
+		boolean pouring = false;
+		ItemStack baseStack = ItemStack.EMPTY;
+		ItemStack moltenStack = ItemStack.EMPTY;
+
+		if (be instanceof MoldBlockEntity mold) {
+			moltenReady = mold.isMoltenReady();
+			meltProgress = mold.getMeltProgress();
+			readyToExtract = mold.isReadyToExtract();
+			pouring = mold.isPouring();
+			baseStack = mold.getBaseItem();
+			moltenStack = mold.getMoltenMaterial();
+		} else if (be instanceof CastingStationBlockEntity station) {
+			moltenReady = station.isMoltenReady();
+			meltProgress = station.getMeltProgress();
+			readyToExtract = station.isReadyToExtract();
+			pouring = station.isPouring();
+			baseStack = station.getBaseItem();
+			moltenStack = station.getMoltenMaterial();
+		}
+
+		state.moltenReady = moltenReady;
+		state.melting = meltProgress > 0;
+		state.pouring = pouring;
+		state.readyToExtract = readyToExtract;
+
 		if (moltenReady) {
 			state.text = Component.literal("Molten ready - right click to pour");
 		} else if (meltProgress > 0) {
@@ -40,15 +83,54 @@ public class CastingStationRenderer implements BlockEntityRenderer<com.hoid.weap
 		} else {
 			state.text = Component.literal("Casting Station");
 		}
+
+		if (!baseStack.isEmpty() && be.getLevel() != null) {
+			context.itemModelResolver().updateForTopItem(state.baseItemState, baseStack, ItemDisplayContext.GROUND, be.getLevel(), null, 0);
+		} else {
+			state.baseItemState.clear();
+		}
+
+		if (!moltenStack.isEmpty() && be.getLevel() != null) {
+			context.itemModelResolver().updateForTopItem(state.moltenItemState, moltenStack, ItemDisplayContext.GROUND, be.getLevel(), null, 0);
+		} else {
+			state.moltenItemState.clear();
+		}
 	}
 
 	@Override
-	public void submit(State state, com.mojang.blaze3d.vertex.PoseStack poseStack, net.minecraft.client.renderer.SubmitNodeCollector collector, net.minecraft.client.renderer.state.level.CameraRenderState camera) {
+	public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+		// Floating status name-tag
 		poseStack.pushPose();
 		poseStack.translate(0.5, 1.5, 0.5);
 		collector.submitNameTag(poseStack, new Vec3(0, 0, 0), 0, state.text, false, state.lightCoords, camera);
 		poseStack.popPose();
-	}
 
-	// expose helpers on BE
+		// In-mold base item rendering
+		if (!state.baseItemState.isEmpty()) {
+			poseStack.pushPose();
+			poseStack.translate(0.5, 0.25, 0.5);
+			poseStack.rotateDegrees(Axis.XP, 90);
+			poseStack.scale(0.6f, 0.6f, 0.6f);
+			state.baseItemState.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+			poseStack.popPose();
+		}
+
+		// Upper molten liquid / item surface
+		if ((state.melting || state.moltenReady || state.pouring) && !state.moltenItemState.isEmpty()) {
+			poseStack.pushPose();
+			poseStack.translate(0.5, 1.1, 0.5);
+			poseStack.scale(0.5f, 0.5f, 0.5f);
+			state.moltenItemState.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+			poseStack.popPose();
+		}
+
+		// Pouring liquid stream render
+		if (state.pouring && !state.moltenItemState.isEmpty()) {
+			poseStack.pushPose();
+			poseStack.translate(0.5, 0.65, 0.5);
+			poseStack.scale(0.25f, 0.7f, 0.25f);
+			state.moltenItemState.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+			poseStack.popPose();
+		}
+	}
 }

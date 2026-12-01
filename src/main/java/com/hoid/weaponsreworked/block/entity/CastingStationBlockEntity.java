@@ -1,29 +1,44 @@
 package com.hoid.weaponsreworked.block.entity;
 
 import com.hoid.weaponsreworked.block.CastingStationBlock;
+import com.hoid.weaponsreworked.item.ModItems;
 import com.hoid.weaponsreworked.recipe.CoatingRecipe;
 import com.hoid.weaponsreworked.recipe.CoatingRecipeInput;
 import com.hoid.weaponsreworked.recipe.ModRecipes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
-public class CastingStationBlockEntity extends BlockEntity implements Container {
+import org.jetbrains.annotations.Nullable;
+
+public class CastingStationBlockEntity extends BlockEntity implements WorldlyContainer {
 
 	public static final int SLOT_MOLD = 0;
 	public static final int SLOT_BASE = 1;
@@ -43,12 +58,15 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 	public boolean isMoltenReady() { return moltenReady; }
 	public int getMeltProgress() { return meltProgress; }
 	public boolean isReadyToExtract() { return readyToExtract; }
+	public boolean isPouring() { return pouring; }
+	public ItemStack getMoltenMaterial() { return moltenMaterial; }
+	public ItemStack getBaseItem() { return items.get(SLOT_BASE); }
 
 	private static final int MELT_TIME = 60;
 	private static final int POUR_TIME = 40;
 
 	public CastingStationBlockEntity(BlockPos pos, BlockState state) {
-		super(com.hoid.weaponsreworked.block.entity.ModBlockEntities.CASTING_STATION, pos, state);
+		super(ModBlockEntities.CASTING_STATION, pos, state);
 	}
 
 	private void updateMoldType() {
@@ -57,8 +75,9 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 		CastingStationBlock.MoldType mt = CastingStationBlock.MoldType.NONE;
 		if (!items.get(SLOT_MOLD).isEmpty()) {
 			Item m = items.get(SLOT_MOLD).getItem();
-			if (m == com.hoid.weaponsreworked.item.ModItems.WEAPON_MOLD) mt = CastingStationBlock.MoldType.WEAPON;
-			else if (m == com.hoid.weaponsreworked.item.ModItems.MECHANICAL_MOLD) mt = CastingStationBlock.MoldType.MECHANICAL;
+			if (m == ModItems.WEAPON_MOLD) mt = CastingStationBlock.MoldType.WEAPON;
+			else if (m == ModItems.MECHANICAL_MOLD) mt = CastingStationBlock.MoldType.MECHANICAL;
+			else if (m == ModItems.TOOL_MOLD) mt = CastingStationBlock.MoldType.TOOL;
 		}
 		if (state.getValue(CastingStationBlock.MOLD_TYPE) != mt) {
 			level.setBlock(worldPosition, state.setValue(CastingStationBlock.MOLD_TYPE, mt), 3);
@@ -67,6 +86,7 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 
 	public void tick() {
 		if (level == null || level.isClientSide()) return;
+		ServerLevel serverLevel = (ServerLevel) level;
 		updateMoldType();
 		BlockState state = getBlockState();
 		boolean lit = false;
@@ -74,6 +94,18 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 			if (!items.get(SLOT_MATERIAL).isEmpty() && !items.get(SLOT_FUEL).isEmpty()) {
 				meltProgress++;
 				lit = true;
+
+				// Melting particles & sounds
+				if (serverLevel.getRandom().nextFloat() < 0.4f) {
+					serverLevel.sendParticles(ParticleTypes.SMOKE, worldPosition.getX() + 0.5, worldPosition.getY() + 1.2, worldPosition.getZ() + 0.5, 1, 0.1, 0.1, 0.1, 0.02);
+				}
+				if (serverLevel.getRandom().nextFloat() < 0.15f) {
+					serverLevel.sendParticles(ParticleTypes.FLAME, worldPosition.getX() + 0.5, worldPosition.getY() + 1.1, worldPosition.getZ() + 0.5, 1, 0.05, 0.05, 0.05, 0.01);
+				}
+				if (meltProgress % 10 == 0) {
+					serverLevel.playSound(null, worldPosition, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.5f, 1.0f);
+				}
+
 				if (meltProgress >= MELT_TIME) {
 					moltenMaterial = items.get(SLOT_MATERIAL).copy();
 					moltenHeat = fuelHeat(items.get(SLOT_FUEL));
@@ -89,8 +121,19 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 			if (pouring) {
 				pourProgress++;
 				lit = true;
+
+				// Pouring particles & sounds
+				if (pourProgress == 1) {
+					serverLevel.playSound(null, worldPosition, SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.BLOCKS, 0.6f, 1.2f);
+				}
+				serverLevel.sendParticles(ParticleTypes.FALLING_LAVA, worldPosition.getX() + 0.5, worldPosition.getY() + 0.9, worldPosition.getZ() + 0.5, 2, 0.05, 0.2, 0.05, 0.05);
+				serverLevel.sendParticles(ParticleTypes.DRIPPING_LAVA, worldPosition.getX() + 0.5, worldPosition.getY() + 1.2, worldPosition.getZ() + 0.5, 1, 0.02, 0.02, 0.02, 0.0);
+				if (pourProgress % 8 == 0) {
+					serverLevel.playSound(null, worldPosition, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.5f, 1.0f);
+				}
+
 				if (pourProgress >= POUR_TIME) {
-					finishPour();
+					finishPour(serverLevel);
 					pouring = false;
 					pourProgress = 0;
 				}
@@ -108,24 +151,48 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 		setChanged();
 	}
 
-	private void finishPour() {
+	public boolean hasValidRecipe() {
+		if (level == null || level.getServer() == null) return false;
+		ItemStack mold = items.get(SLOT_MOLD);
+		ItemStack base = items.get(SLOT_BASE);
+		if (mold.isEmpty() || base.isEmpty() || moltenMaterial.isEmpty()) return false;
+		var rm = level.getServer().getRecipeManager();
+		CoatingRecipeInput recipeInput = new CoatingRecipeInput(mold, base, moltenMaterial);
+		var opt = rm.getRecipeFor(ModRecipes.COATING_RECIPE_TYPE, recipeInput, level);
+		if (opt.isPresent()) {
+			CoatingRecipe recipe = (CoatingRecipe) opt.get().value();
+			return moltenHeat >= recipe.getMinHeat();
+		}
+		return false;
+	}
+
+	private void finishPour(ServerLevel serverLevel) {
 		if (level == null || level.getServer() == null) return;
 		ItemStack base = items.get(SLOT_BASE);
+		ItemStack mold = items.get(SLOT_MOLD);
 		if (base.isEmpty()) { moltenReady = false; moltenMaterial = ItemStack.EMPTY; return; }
 		var rm = level.getServer().getRecipeManager();
-		var opt = rm.getRecipeFor(ModRecipes.COATING_RECIPE_TYPE, new CoatingRecipeInput(base, moltenMaterial), level);
+		CoatingRecipeInput recipeInput = new CoatingRecipeInput(mold, base, moltenMaterial);
+		var opt = rm.getRecipeFor(ModRecipes.COATING_RECIPE_TYPE, recipeInput, level);
 		if (opt.isPresent()) {
 			CoatingRecipe recipe = (CoatingRecipe) opt.get().value();
 			if (moltenHeat >= recipe.getMinHeat()) {
-				ItemStack result = recipe.assemble(new CoatingRecipeInput(base, moltenMaterial));
-				// copy components from base
-				result.set(net.minecraft.core.component.DataComponents.ENCHANTMENTS, base.get(net.minecraft.core.component.DataComponents.ENCHANTMENTS));
-				result.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, base.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME));
+				ItemStack result = recipe.assemble(recipeInput);
+				result.set(DataComponents.ENCHANTMENTS, base.get(DataComponents.ENCHANTMENTS));
+				result.set(DataComponents.CUSTOM_NAME, base.get(DataComponents.CUSTOM_NAME));
 				result.setDamageValue(base.getDamageValue());
 				items.set(SLOT_BASE, result);
 				readyToExtract = true;
 			}
 		}
+
+		// Hardening particles & sounds
+		serverLevel.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, worldPosition.getX() + 0.5, worldPosition.getY() + 0.4, worldPosition.getZ() + 0.5, 8, 0.15, 0.15, 0.15, 0.05);
+		serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, worldPosition.getX() + 0.5, worldPosition.getY() + 0.4, worldPosition.getZ() + 0.5, 4, 0.1, 0.1, 0.1, 0.02);
+		serverLevel.sendParticles(ParticleTypes.POOF, worldPosition.getX() + 0.5, worldPosition.getY() + 0.4, worldPosition.getZ() + 0.5, 3, 0.1, 0.1, 0.1, 0.05);
+		serverLevel.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.8f, 1.0f);
+		serverLevel.playSound(null, worldPosition, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4f, 1.5f);
+
 		moltenReady = false;
 		moltenMaterial = ItemStack.EMPTY;
 		moltenHeat = 0;
@@ -141,8 +208,7 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 
 	public InteractionResult useItemOn(Player player, InteractionHand hand, ItemStack stack) {
 		if (level == null || level.isClientSide()) return InteractionResult.SUCCESS;
-		// insert mold
-		if (stack.getItem() == com.hoid.weaponsreworked.item.ModItems.WEAPON_MOLD || stack.getItem() == com.hoid.weaponsreworked.item.ModItems.MECHANICAL_MOLD) {
+		if (stack.getItem() == ModItems.WEAPON_MOLD || stack.getItem() == ModItems.MECHANICAL_MOLD || stack.getItem() == ModItems.TOOL_MOLD) {
 			if (items.get(SLOT_MOLD).isEmpty()) {
 				items.set(SLOT_MOLD, stack.split(1));
 				updateMoldType();
@@ -150,19 +216,16 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 				return InteractionResult.CONSUME;
 			}
 		}
-		// insert base item (swords/tridents)
 		if (isBaseItem(stack) && items.get(SLOT_BASE).isEmpty() && !items.get(SLOT_MOLD).isEmpty()) {
 			items.set(SLOT_BASE, stack.split(1));
 			setChanged();
 			return InteractionResult.CONSUME;
 		}
-		// fuel
 		if (isFuel(stack) && items.get(SLOT_FUEL).isEmpty()) {
 			items.set(SLOT_FUEL, stack.split(1));
 			setChanged();
 			return InteractionResult.CONSUME;
 		}
-		// material
 		if (isMaterial(stack) && items.get(SLOT_MATERIAL).isEmpty() && !moltenReady) {
 			items.set(SLOT_MATERIAL, stack.split(1));
 			setChanged();
@@ -173,29 +236,31 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 
 	public InteractionResult useWithoutItem(Player player) {
 		if (level == null || level.isClientSide()) return InteractionResult.SUCCESS;
-		// extract
 		if (readyToExtract && !items.get(SLOT_BASE).isEmpty()) {
 			ItemStack res = items.get(SLOT_BASE);
 			items.set(SLOT_BASE, ItemStack.EMPTY);
 			readyToExtract = false;
-			if (!player.getInventory().add(res)) player.drop(res, false, net.minecraft.util.Prediction.SERVER_ONLY);
+			if (!player.getInventory().add(res)) player.drop(res, false, Prediction.SERVER_ONLY);
 			setChanged();
 			return InteractionResult.CONSUME;
 		}
-		// pour trigger
 		if (moltenReady && !items.get(SLOT_BASE).isEmpty() && !pouring) {
-			pouring = true;
-			pourProgress = 0;
-			setChanged();
+			if (hasValidRecipe()) {
+				pouring = true;
+				pourProgress = 0;
+				setChanged();
+			} else {
+				level.playSound(null, worldPosition, SoundEvents.DISPENSER_FAIL, SoundSource.BLOCKS, 1.0f, 1.0f);
+			}
 			return InteractionResult.CONSUME;
 		}
-		// remove mold on empty hand? keep mold
 		return InteractionResult.PASS;
 	}
 
 	private boolean isBaseItem(ItemStack stack) {
-		String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-		return id.contains("sword") || id.contains("trident") || id.contains("piston");
+		String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+		return id.contains("sword") || id.contains("trident") || id.contains("piston")
+				|| id.contains("pickaxe") || id.contains("shovel") || id.contains("axe") || id.contains("hoe");
 	}
 
 	private boolean isFuel(ItemStack stack) {
@@ -209,7 +274,34 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 				|| it == Items.DIAMOND || it == Items.NETHERITE_INGOT;
 	}
 
-	// Container
+	@Override
+	public int[] getSlotsForFace(Direction direction) {
+		if (direction == Direction.DOWN) {
+			return new int[]{SLOT_BASE};
+		} else if (direction == Direction.UP) {
+			return new int[]{SLOT_MATERIAL, SLOT_FUEL};
+		} else {
+			return new int[]{SLOT_MOLD, SLOT_BASE};
+		}
+	}
+
+	@Override
+	public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction direction) {
+		if (slot == SLOT_MATERIAL) return isMaterial(stack) && !moltenReady;
+		if (slot == SLOT_FUEL) return isFuel(stack);
+		if (slot == SLOT_MOLD) return stack.getItem() == ModItems.WEAPON_MOLD || stack.getItem() == ModItems.MECHANICAL_MOLD || stack.getItem() == ModItems.TOOL_MOLD;
+		if (slot == SLOT_BASE) return isBaseItem(stack) && !items.get(SLOT_MOLD).isEmpty();
+		return false;
+	}
+
+	@Override
+	public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction direction) {
+		if (direction == Direction.DOWN && slot == SLOT_BASE) {
+			return readyToExtract;
+		}
+		return false;
+	}
+
 	@Override
 	public int getContainerSize() { return items.size(); }
 	@Override
@@ -217,18 +309,30 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 	@Override
 	public ItemStack getItem(int index) { return items.get(index); }
 	@Override
-	public ItemStack removeItem(int index, int count) { ItemStack r = ContainerHelper.removeItem(items, index, count); if (!r.isEmpty()) setChanged(); return r; }
+	public ItemStack removeItem(int index, int count) {
+		ItemStack r = ContainerHelper.removeItem(items, index, count);
+		if (!r.isEmpty()) {
+			if (index == SLOT_BASE && items.get(SLOT_BASE).isEmpty()) readyToExtract = false;
+			setChanged();
+		}
+		return r;
+	}
 	@Override
 	public ItemStack removeItemNoUpdate(int index) { return ContainerHelper.takeItem(items, index); }
 	@Override
-	public void setItem(int index, ItemStack stack) { items.set(index, stack); setChanged(); }
+	public void setItem(int index, ItemStack stack) {
+		items.set(index, stack);
+		if (index == SLOT_MOLD) updateMoldType();
+		if (index == SLOT_BASE && stack.isEmpty()) readyToExtract = false;
+		setChanged();
+	}
 	@Override
 	public boolean stillValid(Player player) { return Container.stillValidBlockEntity(this, player); }
 	@Override
 	public void clearContent() { items.clear(); }
 
 	@Override
-	protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+	protected void saveAdditional(ValueOutput output) {
 		super.saveAdditional(output);
 		ContainerHelper.saveAllItems(output, items);
 		output.putInt("meltProgress", meltProgress);
@@ -237,14 +341,13 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 		output.putInt("moltenHeat", moltenHeat);
 		output.putBoolean("pouring", pouring);
 		output.putBoolean("readyToExtract", readyToExtract);
-		// save moltenMaterial as item id + count
 		if (!moltenMaterial.isEmpty()) {
-			output.putString("moltenMaterial", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(moltenMaterial.getItem()).toString());
+			output.putString("moltenMaterial", BuiltInRegistries.ITEM.getKey(moltenMaterial.getItem()).toString());
 		}
 	}
 
 	@Override
-	protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+	protected void loadAdditional(ValueInput input) {
 		super.loadAdditional(input);
 		ContainerHelper.loadAllItems(input, items);
 		meltProgress = input.getIntOr("meltProgress", 0);
@@ -255,7 +358,7 @@ public class CastingStationBlockEntity extends BlockEntity implements Container 
 		readyToExtract = input.getBooleanOr("readyToExtract", false);
 		String mm = input.getStringOr("moltenMaterial", "");
 		if (!mm.isEmpty()) {
-			Item it = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.Identifier.parse(mm)).map(net.minecraft.core.Holder.Reference::value).orElse(Items.AIR);
+			Item it = BuiltInRegistries.ITEM.get(Identifier.parse(mm)).map(Holder.Reference::value).orElse(Items.AIR);
 			moltenMaterial = new ItemStack(it);
 		} else {
 			moltenMaterial = ItemStack.EMPTY;

@@ -1,0 +1,8 @@
+{
+  "type": "weaponsreworked:coating",
+  "required_mold": "weaponsreworked:weapon_mold",
+  "base_item": "weaponsreworked:gold_gilded_trident",
+  "molten_material": "minecraft:diamond",
+  "min_heat_tier": 2,
+  "result": {"id": "weaponsreworked:diamond_infused_trident"}
+}

@@ -1,0 +1,8 @@
+{
+  "type": "weaponsreworked:coating",
+  "required_mold": "weaponsreworked:mechanical_mold",
+  "base_item": "weaponsreworked:iron_coated_piston",
+  "molten_material": "minecraft:gold_ingot",
+  "min_heat_tier": 1,
+  "result": {"id": "weaponsreworked:gold_gilded_piston"}
+}

@@ -1,0 +1,8 @@
+{
+  "type": "weaponsreworked:coating",
+  "required_mold": "weaponsreworked:tool_mold",
+  "base_item": "minecraft:wooden_hoe",
+  "molten_material": ["minecraft:stone", "minecraft:cobblestone"],
+  "min_heat_tier": 1,
+  "result": {"id": "weaponsreworked:stone_clad_hoe"}
+}

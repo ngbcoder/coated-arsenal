@@ -1,7 +1,8 @@
 {
   "type": "weaponsreworked:coating",
-  "baseWeapon": "weaponsreworked:stone_clad_sword",
-  "meltMaterial": "minecraft:iron_ingot",
-  "minHeat": 1,
+  "required_mold": "weaponsreworked:weapon_mold",
+  "base_item": "weaponsreworked:stone_clad_sword",
+  "molten_material": "minecraft:iron_ingot",
+  "min_heat_tier": 1,
   "result": {"id": "weaponsreworked:iron_coated_sword"}
 }

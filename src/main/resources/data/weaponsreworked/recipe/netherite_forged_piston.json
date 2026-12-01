@@ -1,0 +1,8 @@
+{
+  "type": "weaponsreworked:coating",
+  "required_mold": "weaponsreworked:mechanical_mold",
+  "base_item": "weaponsreworked:diamond_infused_piston",
+  "molten_material": "minecraft:netherite_ingot",
+  "min_heat_tier": 3,
+  "result": {"id": "weaponsreworked:netherite_forged_piston"}
+}

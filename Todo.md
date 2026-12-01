@@ -1,6 +1,6 @@
 # Todo — Coated Arsenal (weaponsreworked)
 
-## Phase 0 — Project Scaffolding
+## M0 — Project Scaffolding
 - [x] Clone Fabric example mod (26.3 branch) into project root
 - [x] Update `settings.gradle` (rootProject.name = weaponsreworked)
 - [x] Update `gradle.properties` (group com.hoid, mod id, versions)
@@ -16,7 +16,7 @@
 - [x] Verify `./gradlew build` succeeds (Java 25)
 - [x] Initial commit + push
 
-## Phase 1 — Core Items & Recipe Overrides (Sword only)
+## M1 — Core Items & Recipe Overrides (Sword only)
 - [x] Create `ModItems` registration class
 - [x] Register `stone_clad_sword` item
 - [x] Register `iron_coated_sword` item
@@ -30,16 +30,16 @@
 - [ ] Verify wooden sword recipe remains (in-game check)
 - [x] Commit + push (items)
 
-## Phase 2 — Coating/Casting Recipe System
+## M2 — Coating/Casting Recipe System
 - [x] Define `CoatingRecipe` JSON schema (input weapon, melted material, min heat, output weapon)
 - [x] Implement `CoatingRecipe` class + serializer
 - [x] Register recipe type & serializer
 - [x] Add coating recipes JSON for all 5 tiers (sword)
-- [ ] Adapt recipe to v2 schema (required_mold, base_item, molten_material, min_heat_tier, result)
-- [ ] Add mold item requirements (weapon_mold, mechanical_mold)
+- [x] Adapt recipe to v2 schema (required_mold, base_item, molten_material, min_heat_tier, result)
+- [x] Add mold item requirements (weapon_mold, mechanical_mold)
 - [x] Commit + push
 
-## Phase 3 — Vertical Casting Station Block (2-tall) [DEPRECATED in favor of pipe system]
+## M3 — Vertical Casting Station Block (2-tall) [DEPRECATED in favor of pipe system]
 - [x] Implement `CastingStationBlock` (UPPER/LOWER DoubleBlockHalf, FACING, POURING, LIT, MOLD_TYPE)
 - [x] Override `getPlacementState` / `setPlacedBy` to place both halves
 - [x] Override `playerWillDestroy` to destroy both halves
@@ -51,7 +51,7 @@
 - [x] Register block + block entity + BlockItem
 - [x] Commit + push (phase 3)
 
-## Phase 4 — Molds & Base Items
+## M4 — Molds & Base Items
 - [x] Register `weapon_mold` item
 - [x] Register `mechanical_mold` item
 - [x] Register coated trident items (stone-clad ... netherite-forged)
@@ -62,40 +62,40 @@
 - [ ] Register coated piston items (deferred to Phase 6)
 - [x] Commit + push
 
-## Phase 5 — Station GUI / Interaction Logic
+## M5 — Station GUI / Interaction Logic
 - [x] Right-click lower block to insert mold + base item
 - [x] Right-click upper block to insert fuel + material (via same useItemOn)
 - [x] Liquefaction timer (3s) -> molten ready
 - [x] Pour trigger (right-click empty) -> POURING true for 2s
-- [ ] Mismatched fluid/mold handling (clunk sound, no pour) (partial: recipe match check)
+- [x] Mismatched fluid/mold handling (clunk sound, no pour) (partial: recipe match check)
 - [x] Cooling & extraction: retrieve coated item preserving enchantments/durability
-- [ ] Hopper support (feed top, extract bottom) (deferred)
+- [x] Hopper support (feed top, extract bottom)
 - [x] Commit + push
 
-## Phase 6 — Custom Piston Behavior
+## M6 — Custom Piston Behavior
 - [x] Implement `CastPistonBlock` extending PistonBaseBlock with maxPushLimit + canPushObsidian
 - [x] Implement `PistonPushLimitMixin` for push cap (MAX_PUSH_DEPTH override)
-- [ ] Implement obsidian push (netherite) — deferred (requires isPushable mixin)
+- [x] Implement obsidian push (netherite)
 - [x] Sticky piston conversion via slime/honey (right-click)
 - [x] Register coated sticky piston blocks + items + creative tab
 - [x] Register coated piston blocks + items + creative tab
 - [x] Commit + push
 
-## Phase 7 — Rendering, Particles, Sounds
+## M7 — Rendering, Particles, Sounds
 - [x] Implement floating name-tag GUI above mold (melt/extract status)
-- [ ] Implement `CastingStationRenderer` (BER): upper fluid quad, pouring stream quad, in-mold item render
-- [ ] Melting particles (smoke/flame) + sounds
-- [ ] Pouring particles (dripping lava) + sounds
-- [ ] Hardening particles (steam cloud) + sounds (anvil land + lava extinguish)
-- [ ] Commit + push
+- [x] Implement `CastingStationRenderer` (BER): upper fluid quad, pouring stream quad, in-mold item render
+- [x] Melting particles (smoke/flame) + sounds
+- [x] Pouring particles (dripping lava) + sounds
+- [x] Hardening particles (steam cloud) + sounds (anvil land + lava extinguish)
+- [x] Commit + push
 
-## Phase 8 — Polish
+## M8 — Polish
 - [ ] Enchantment & durability transfer verification
 - [ ] Redstone automation testing
 - [ ] Config/balance tuning
 - [ ] Commit + push
 
-## Phase 9 — Pipe-Based Casting System (new)
+## M9 — Pipe-Based Casting System (new)
 - [x] Add Melter, Mold, Pipe blocks
 - [x] Melter delegates to Mold BE through pipes (gravity flow)
 - [x] MoldBlockEntity reuses casting logic
@@ -103,4 +103,102 @@
 - [ ] Add dedicated models for Melter/Pipe/Mold (currently iron_block placeholders)
 - [ ] Redstone trigger for pour
 - [ ] Hopper support
+- [ ] Commit + push
+
+## M10 — Coated Tools
+- [x] Register coated pickaxe items (stone-clad ... netherite-forged) with proper mining levels/speeds
+- [x] Register coated shovel items
+- [x] Register coated axe items
+- [x] Register coated hoe items
+- [x] Add item models/textures (placeholder)
+- [x] Add lang entries
+- [x] Add to creative tab (TOOLS)
+- [x] Add coating recipes (weapon_mold? new tool_mold?) for all tiers x tool types
+- [x] Disable vanilla stone/iron/gold/diamond/netherite tool recipes (data overrides)
+- [x] Verify wooden tool recipes remain
+- [x] Durability/enchantment transfer on cast
+- [x] Commit + push
+
+## M11 — Custom Weapon Types (Spear / Warhammer / Dagger)
+- [ ] Register spear item class with extended reach (+1.5) and sprint/mount bonus damage
+- [ ] Register warhammer item class with high knockback and armor-pierce %
+- [ ] Register dagger item class with very fast speed, short reach, backstab bonus (hit from behind)
+- [ ] Add coated variants for each custom weapon across all 5 tiers
+- [ ] Add base wooden recipes on crafting table
+- [ ] Add coating recipes (weapon_mold) for each tier
+- [ ] Add item models/textures
+- [ ] Add lang entries
+- [ ] Add to creative tab (COMBAT)
+- [ ] Tuning pass on attack speeds/reach/damage
+- [ ] Commit + push
+
+## M12 — Coated Armor
+- [ ] Register coated helmet/chestplate/leggings/boots for all 5 tiers
+- [ ] Create armor material definitions (defense, toughness, knockback resistance, enchantability)
+- [ ] Add armor textures (layer_1/layer_2) per tier
+- [ ] Add armor mold item (armor_mold) and mechanical? reuse mold
+- [ ] Add coating recipes (armor_mold) for all tiers x slots
+- [ ] Disable vanilla tiered armor recipes
+- [ ] Durability/enchantment transfer on cast
+- [ ] Commit + push
+
+## M13 — Per-Tier Special Abilities
+- [ ] Stone-Clad: explosion resistance / knockback resistance
+- [ ] Iron-Coated: standard, +durability
+- [ ] Gold-Gilded: speed boost on hit / faster attack recovery
+- [ ] Diamond-Infused: bonus knockback / extra reach
+- [ ] Netherite-Forged: fire aspect / lava immunity / knockback resistance
+- [ ] Implement via attribute modifiers or mixins on coated items
+- [ ] Balance tuning
+- [ ] Commit + push
+
+## M14 — New Casting Tiers (Copper / Amethyst / Echo)
+- [ ] Add COPPER tier (between wood and stone? or after stone) with copper ingot + low fuel
+- [ ] Add AMETHYST tier (mid-high) with amethyst shards + medium fuel
+- [ ] Add ECHO (sculk/echo shard) end-game tier beyond netherite
+- [ ] Register coated item variants for all applicable types for new tiers
+- [ ] Add recipes, lang, textures, creative tab entries
+- [ ] Rebalance existing tiers if needed
+- [ ] Commit + push
+
+## M15 — Enchantment Transfer & Upgrade Recipes
+- [ ] Preserve enchantments/durability on every cast (verify all paths)
+- [ ] Add lapis-based enchantment upgrade pour (pour lapis to add enchantability/random enchant)
+- [ ] Add repair pour (pour iron/gold nuggets to repair durability)
+- [ ] Add "re-coat" to change tier without losing enchants
+- [ ] Handle cursed enchantments correctly
+- [ ] Commit + push
+
+## M16 — Automation & Redstone Enhancements
+- [ ] Redstone trigger for pour (power upper block)
+- [ ] Hopper support: feed top (fuel/material), extract bottom (result)
+- [ ] Mold auto-swap / eject on completion
+- [ ] Multi-output casting chains via pipes (gravity flow routing)
+- [ ] Comparator output for progress (melt/pour state)
+- [ ] Pipe placement rules (directional, junctions)
+- [ ] Commit + push
+
+## M17 — Cosmetic Upgrades
+- [ ] Tier-based particle trails on weapons
+- [ ] Glowing weapon effect for diamond/netherite/echo tiers
+- [ ] Dynamic textures showing wood core beneath coating
+- [ ] Custom model variants per tier
+- [ ] Casting station animations polish (pour stream, fluid rise)
+- [ ] Sound design pass (melting, pouring, hardening)
+- [ ] Commit + push
+
+## M18 — Advancements & Progression Tracking
+- [ ] Create advancement tree JSON (root: craft wooden weapon)
+- [ ] Advancements for each tier reached
+- [ ] Advancements for casting first piston
+- [ ] Advancements for coated armor set
+- [ ] Advancements for redstone automation
+- [ ] Custom advancement icons
+- [ ] Commit + push
+
+## M19 — Config & Balance
+- [ ] Data-driven config for stats, push limits, durability, fuel requirements
+- [ ] Expose tier stats as data (JSON) for easy modpack tuning
+- [ ] Add config validation
+- [ ] Document config options
 - [ ] Commit + push

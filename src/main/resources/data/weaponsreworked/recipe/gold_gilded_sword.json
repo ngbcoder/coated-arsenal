@@ -1,7 +1,8 @@
 {
   "type": "weaponsreworked:coating",
-  "baseWeapon": "weaponsreworked:iron_coated_sword",
-  "meltMaterial": "minecraft:gold_ingot",
-  "minHeat": 1,
+  "required_mold": "weaponsreworked:weapon_mold",
+  "base_item": "weaponsreworked:iron_coated_sword",
+  "molten_material": "minecraft:gold_ingot",
+  "min_heat_tier": 1,
   "result": {"id": "weaponsreworked:gold_gilded_sword"}
 }
