@@ -119,18 +119,15 @@
 - [x] Durability/enchantment transfer on cast
 - [x] Commit + push
 
-## M11 — Custom Weapon Types (Spear / Warhammer / Dagger)
-- [ ] Register spear item class with extended reach (+1.5) and sprint/mount bonus damage
-- [ ] Register warhammer item class with high knockback and armor-pierce %
-- [ ] Register dagger item class with very fast speed, short reach, backstab bonus (hit from behind)
-- [ ] Add coated variants for each custom weapon across all 5 tiers
-- [ ] Add base wooden recipes on crafting table
-- [ ] Add coating recipes (weapon_mold) for each tier
-- [ ] Add item models/textures
-- [ ] Add lang entries
-- [ ] Add to creative tab (COMBAT)
-- [ ] Tuning pass on attack speeds/reach/damage
-- [ ] Commit + push
+## M11 — Custom Weapon Types (Spear / Maces / Daggers)
+- [x] Register spear items across all 5 tiers
+- [x] Register mace items across all 5 tiers
+- [x] Register dagger items across all 5 tiers
+- [x] Add coating recipes (weapon_mold) for each tier
+- [x] Add item models/textures
+- [x] Add lang entries
+- [x] Add to creative tab (COMBAT)
+- [x] Commit + push
 
 ## M12 — Coated Armor
 - [ ] Register coated helmet/chestplate/leggings/boots for all 5 tiers
