@@ -5,6 +5,8 @@ import com.hoid.weaponsreworked.block.entity.MoldBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.BlockModelRenderState;
+import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -15,6 +17,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -28,7 +31,7 @@ public class CastingStationRenderer<T extends BlockEntity> implements BlockEntit
 		public boolean pouring = false;
 		public boolean readyToExtract = false;
 		public final ItemStackRenderState baseItemState = new ItemStackRenderState();
-		public final ItemStackRenderState moltenItemState = new ItemStackRenderState();
+		public final BlockModelRenderState moltenBlockState = new BlockModelRenderState();
 		public final ItemStackRenderState slot0State = new ItemStackRenderState(); // Mold
 		public final ItemStackRenderState slot1State = new ItemStackRenderState(); // Base
 		public final ItemStackRenderState slot2State = new ItemStackRenderState(); // Material
@@ -55,7 +58,6 @@ public class CastingStationRenderer<T extends BlockEntity> implements BlockEntit
 		boolean readyToExtract = false;
 		boolean pouring = false;
 		ItemStack baseStack = ItemStack.EMPTY;
-		ItemStack moltenStack = ItemStack.EMPTY;
 
 		ItemStack slot0 = ItemStack.EMPTY;
 		ItemStack slot1 = ItemStack.EMPTY;
@@ -68,7 +70,6 @@ public class CastingStationRenderer<T extends BlockEntity> implements BlockEntit
 			readyToExtract = mold.isReadyToExtract();
 			pouring = mold.isPouring();
 			baseStack = mold.getBaseItem();
-			moltenStack = mold.getMoltenMaterial();
 			slot0 = mold.getItem(0);
 			slot1 = mold.getItem(1);
 			slot2 = mold.getItem(2);
@@ -79,7 +80,6 @@ public class CastingStationRenderer<T extends BlockEntity> implements BlockEntit
 			readyToExtract = station.isReadyToExtract();
 			pouring = station.isPouring();
 			baseStack = station.getBaseItem();
-			moltenStack = station.getMoltenMaterial();
 			slot0 = station.getItem(0);
 			slot1 = station.getItem(1);
 			slot2 = station.getItem(2);
@@ -108,11 +108,8 @@ public class CastingStationRenderer<T extends BlockEntity> implements BlockEntit
 			state.baseItemState.clear();
 		}
 
-		if (!moltenStack.isEmpty() && be.getLevel() != null) {
-			context.itemModelResolver().updateForTopItem(state.moltenItemState, moltenStack, ItemDisplayContext.GROUND, be.getLevel(), null, 0);
-		} else {
-			state.moltenItemState.clear();
-		}
+		// Update block model render state with glowing magma block for realistic molten metal/lava
+		context.blockModelResolver().update(state.moltenBlockState, Blocks.MAGMA_BLOCK.defaultBlockState(), BlockDisplayContext.create());
 
 		if (!slot0.isEmpty() && be.getLevel() != null) context.itemModelResolver().updateForTopItem(state.slot0State, slot0, ItemDisplayContext.GROUND, be.getLevel(), null, 0);
 		else state.slot0State.clear();
@@ -144,7 +141,7 @@ public class CastingStationRenderer<T extends BlockEntity> implements BlockEntit
 		// Floating Slot Icons (Holographic ring above block)
 		double radius = 0.35;
 		long time = System.currentTimeMillis();
-		float angleOffset = (float) (time / 1000.0 * 45.0); // slow rotation
+		float angleOffset = (float) (time / 1000.0 * 45.0);
 
 		ItemStackRenderState[] slots = {state.slot0State, state.slot1State, state.slot2State, state.slot3State};
 		for (int i = 0; i < 4; i++) {
@@ -172,21 +169,21 @@ public class CastingStationRenderer<T extends BlockEntity> implements BlockEntit
 			poseStack.popPose();
 		}
 
-		// Upper molten liquid / item surface
-		if ((state.melting || state.moltenReady || state.pouring) && !state.moltenItemState.isEmpty()) {
+		// Upper molten liquid pool (realistic glowing molten metal)
+		if (state.melting || state.moltenReady || state.pouring) {
 			poseStack.pushPose();
-			poseStack.translate(0.5, 1.1, 0.5);
-			poseStack.scale(0.5f, 0.5f, 0.5f);
-			state.moltenItemState.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+			poseStack.translate(0.2f, 0.8f, 0.2f);
+			poseStack.scale(0.6f, 0.2f, 0.6f);
+			state.moltenBlockState.submit(poseStack, collector, 15728880, OverlayTexture.NO_OVERLAY, 0);
 			poseStack.popPose();
 		}
 
 		// Pouring liquid stream render
-		if (state.pouring && !state.moltenItemState.isEmpty()) {
+		if (state.pouring) {
 			poseStack.pushPose();
-			poseStack.translate(0.5, 0.65, 0.5);
-			poseStack.scale(0.25f, 0.7f, 0.25f);
-			state.moltenItemState.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+			poseStack.translate(0.35f, 0.3f, 0.35f);
+			poseStack.scale(0.3f, 0.6f, 0.3f);
+			state.moltenBlockState.submit(poseStack, collector, 15728880, OverlayTexture.NO_OVERLAY, 0);
 			poseStack.popPose();
 		}
 	}
