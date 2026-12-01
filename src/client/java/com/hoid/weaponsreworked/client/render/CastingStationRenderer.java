@@ -159,30 +159,30 @@ public class CastingStationRenderer<T extends BlockEntity> implements BlockEntit
 			}
 		}
 
-		// In-mold base item rendering
+	// In-mold base item rendering (fitted nicely inside lower mold basin)
 		if (!state.baseItemState.isEmpty()) {
 			poseStack.pushPose();
-			poseStack.translate(0.5, 0.25, 0.5);
+			poseStack.translate(0.5, 0.18, 0.5);
 			poseStack.rotateDegrees(Axis.XP, 90);
-			poseStack.scale(0.6f, 0.6f, 0.6f);
+			poseStack.scale(0.5f, 0.5f, 0.5f);
 			state.baseItemState.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 			poseStack.popPose();
 		}
 
-		// Upper molten liquid pool (realistic glowing molten metal)
+		// Upper molten liquid pool (snugly nested inside upper basin floor)
 		if (state.melting || state.moltenReady || state.pouring) {
 			poseStack.pushPose();
-			poseStack.translate(0.2f, 0.8f, 0.2f);
-			poseStack.scale(0.6f, 0.2f, 0.6f);
+			poseStack.translate(0.3f, 0.55f, 0.3f);
+			poseStack.scale(0.4f, 0.15f, 0.4f);
 			state.moltenBlockState.submit(poseStack, collector, 15728880, OverlayTexture.NO_OVERLAY, 0);
 			poseStack.popPose();
 		}
 
-		// Pouring liquid stream render
+		// Pouring liquid stream render (connected from upper basin down to lower mold)
 		if (state.pouring) {
 			poseStack.pushPose();
-			poseStack.translate(0.35f, 0.3f, 0.35f);
-			poseStack.scale(0.3f, 0.6f, 0.3f);
+			poseStack.translate(0.4f, 0.2f, 0.4f);
+			poseStack.scale(0.2f, 0.4f, 0.2f);
 			state.moltenBlockState.submit(poseStack, collector, 15728880, OverlayTexture.NO_OVERLAY, 0);
 			poseStack.popPose();
 		}
