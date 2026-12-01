@@ -21,13 +21,18 @@ import net.minecraft.world.phys.Vec3;
 public class CastingStationRenderer<T extends BlockEntity> implements BlockEntityRenderer<T, CastingStationRenderer.State> {
 
 	public static class State extends BlockEntityRenderState {
-		public Component text = Component.empty();
+		public Component title = Component.literal("§b[ Coated Foundry ]");
+		public Component status = Component.literal("§7Idle");
 		public boolean moltenReady = false;
 		public boolean melting = false;
 		public boolean pouring = false;
 		public boolean readyToExtract = false;
 		public final ItemStackRenderState baseItemState = new ItemStackRenderState();
 		public final ItemStackRenderState moltenItemState = new ItemStackRenderState();
+		public final ItemStackRenderState slot0State = new ItemStackRenderState(); // Mold
+		public final ItemStackRenderState slot1State = new ItemStackRenderState(); // Base
+		public final ItemStackRenderState slot2State = new ItemStackRenderState(); // Material
+		public final ItemStackRenderState slot3State = new ItemStackRenderState(); // Fuel
 	}
 
 	private final BlockEntityRendererProvider.Context context;
@@ -52,6 +57,11 @@ public class CastingStationRenderer<T extends BlockEntity> implements BlockEntit
 		ItemStack baseStack = ItemStack.EMPTY;
 		ItemStack moltenStack = ItemStack.EMPTY;
 
+		ItemStack slot0 = ItemStack.EMPTY;
+		ItemStack slot1 = ItemStack.EMPTY;
+		ItemStack slot2 = ItemStack.EMPTY;
+		ItemStack slot3 = ItemStack.EMPTY;
+
 		if (be instanceof MoldBlockEntity mold) {
 			moltenReady = mold.isMoltenReady();
 			meltProgress = mold.getMeltProgress();
@@ -59,6 +69,10 @@ public class CastingStationRenderer<T extends BlockEntity> implements BlockEntit
 			pouring = mold.isPouring();
 			baseStack = mold.getBaseItem();
 			moltenStack = mold.getMoltenMaterial();
+			slot0 = mold.getItem(0);
+			slot1 = mold.getItem(1);
+			slot2 = mold.getItem(2);
+			slot3 = mold.getItem(3);
 		} else if (be instanceof CastingStationBlockEntity station) {
 			moltenReady = station.isMoltenReady();
 			meltProgress = station.getMeltProgress();
@@ -66,6 +80,10 @@ public class CastingStationRenderer<T extends BlockEntity> implements BlockEntit
 			pouring = station.isPouring();
 			baseStack = station.getBaseItem();
 			moltenStack = station.getMoltenMaterial();
+			slot0 = station.getItem(0);
+			slot1 = station.getItem(1);
+			slot2 = station.getItem(2);
+			slot3 = station.getItem(3);
 		}
 
 		state.moltenReady = moltenReady;
@@ -74,14 +92,14 @@ public class CastingStationRenderer<T extends BlockEntity> implements BlockEntit
 		state.readyToExtract = readyToExtract;
 
 		if (moltenReady) {
-			state.text = Component.literal("Molten ready - right click to pour");
+			state.status = Component.literal("§aMolten Ready - Right Click to Pour");
 		} else if (meltProgress > 0) {
 			int pct = (int) ((meltProgress / 60.0f) * 100);
-			state.text = Component.literal("Melting... " + pct + "%");
+			state.status = Component.literal("§eMelting... " + pct + "%");
 		} else if (readyToExtract) {
-			state.text = Component.literal("Ready - right click to extract");
+			state.status = Component.literal("§aFinished - Right Click to Extract");
 		} else {
-			state.text = Component.literal("Casting Station");
+			state.status = Component.literal("§7Ready for Materials & Fuel");
 		}
 
 		if (!baseStack.isEmpty() && be.getLevel() != null) {
@@ -95,15 +113,54 @@ public class CastingStationRenderer<T extends BlockEntity> implements BlockEntit
 		} else {
 			state.moltenItemState.clear();
 		}
+
+		if (!slot0.isEmpty() && be.getLevel() != null) context.itemModelResolver().updateForTopItem(state.slot0State, slot0, ItemDisplayContext.GROUND, be.getLevel(), null, 0);
+		else state.slot0State.clear();
+
+		if (!slot1.isEmpty() && be.getLevel() != null) context.itemModelResolver().updateForTopItem(state.slot1State, slot1, ItemDisplayContext.GROUND, be.getLevel(), null, 0);
+		else state.slot1State.clear();
+
+		if (!slot2.isEmpty() && be.getLevel() != null) context.itemModelResolver().updateForTopItem(state.slot2State, slot2, ItemDisplayContext.GROUND, be.getLevel(), null, 0);
+		else state.slot2State.clear();
+
+		if (!slot3.isEmpty() && be.getLevel() != null) context.itemModelResolver().updateForTopItem(state.slot3State, slot3, ItemDisplayContext.GROUND, be.getLevel(), null, 0);
+		else state.slot3State.clear();
 	}
 
 	@Override
 	public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
-		// Floating status name-tag
+		// HologUI Title Name-tag
 		poseStack.pushPose();
-		poseStack.translate(0.5, 1.5, 0.5);
-		collector.submitNameTag(poseStack, new Vec3(0, 0, 0), 0, state.text, false, state.lightCoords, camera);
+		poseStack.translate(0.5, 1.9, 0.5);
+		collector.submitNameTag(poseStack, new Vec3(0, 0, 0), 0, state.title, false, state.lightCoords, camera);
 		poseStack.popPose();
+
+		// HologUI Status Name-tag
+		poseStack.pushPose();
+		poseStack.translate(0.5, 1.6, 0.5);
+		collector.submitNameTag(poseStack, new Vec3(0, 0, 0), 0, state.status, false, state.lightCoords, camera);
+		poseStack.popPose();
+
+		// Floating Slot Icons (Holographic ring above block)
+		double radius = 0.35;
+		long time = System.currentTimeMillis();
+		float angleOffset = (float) (time / 1000.0 * 45.0); // slow rotation
+
+		ItemStackRenderState[] slots = {state.slot0State, state.slot1State, state.slot2State, state.slot3State};
+		for (int i = 0; i < 4; i++) {
+			if (!slots[i].isEmpty()) {
+				double angle = Math.toRadians(angleOffset + (i * 90.0));
+				double dx = Math.cos(angle) * radius;
+				double dz = Math.sin(angle) * radius;
+
+				poseStack.pushPose();
+				poseStack.translate(0.5 + dx, 1.3, 0.5 + dz);
+				poseStack.scale(0.35f, 0.35f, 0.35f);
+				poseStack.rotateDegrees(Axis.YP, (float)(-angleOffset - (i * 90.0)));
+				slots[i].submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+				poseStack.popPose();
+			}
+		}
 
 		// In-mold base item rendering
 		if (!state.baseItemState.isEmpty()) {
