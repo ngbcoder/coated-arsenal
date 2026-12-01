@@ -1,0 +1,29 @@
+{
+  "parent": "weaponsreworked:root",
+  "display": {
+    "icon": {
+      "id": "weaponsreworked:weapon_mold"
+    },
+    "title": "The Art of Casting",
+    "description": "Craft a Weapon, Tool, or Mechanical Mold.",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_mold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "weaponsreworked:weapon_mold",
+              "weaponsreworked:tool_mold",
+              "weaponsreworked:mechanical_mold"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

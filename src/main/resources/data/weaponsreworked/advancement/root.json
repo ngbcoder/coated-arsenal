@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "weaponsreworked:coated_arsenal_guide"
+    },
+    "title": "Coated Arsenal",
+    "description": "Begin your journey into advanced metallurgy and casting.",
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_guide": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["weaponsreworked:coated_arsenal_guide"]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "weaponsreworked:foundry",
+  "display": {
+    "icon": {
+      "id": "weaponsreworked:stone_clad_sword"
+    },
+    "title": "Stone-Clad Smithing",
+    "description": "Cast your first Stone-Clad weapon or tool.",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_stone_clad": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "weaponsreworked:stone_clad_sword",
+              "weaponsreworked:stone_clad_pickaxe",
+              "weaponsreworked:stone_clad_shovel",
+              "weaponsreworked:stone_clad_axe",
+              "weaponsreworked:stone_clad_hoe"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

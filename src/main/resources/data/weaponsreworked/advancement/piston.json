@@ -1,0 +1,31 @@
+{
+  "parent": "weaponsreworked:foundry",
+  "display": {
+    "icon": {
+      "id": "weaponsreworked:iron_coated_piston"
+    },
+    "title": "Heavy Machinery",
+    "description": "Cast a coated mechanical piston.",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_piston": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "weaponsreworked:stone_clad_piston",
+              "weaponsreworked:iron_coated_piston",
+              "weaponsreworked:gold_gilded_piston",
+              "weaponsreworked:diamond_infused_piston",
+              "weaponsreworked:netherite_forged_piston"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

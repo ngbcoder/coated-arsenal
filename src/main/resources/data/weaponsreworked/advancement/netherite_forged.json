@@ -1,0 +1,32 @@
+{
+  "parent": "weaponsreworked:coated_tier",
+  "display": {
+    "icon": {
+      "id": "weaponsreworked:netherite_forged_sword"
+    },
+    "title": "Unbreakable Forge",
+    "description": "Reach the pinnacle of foundry engineering with Netherite-Forged gear.",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_netherite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "weaponsreworked:netherite_forged_sword",
+              "weaponsreworked:netherite_forged_pickaxe",
+              "weaponsreworked:netherite_forged_shovel",
+              "weaponsreworked:netherite_forged_axe",
+              "weaponsreworked:netherite_forged_hoe",
+              "weaponsreworked:netherite_forged_piston"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

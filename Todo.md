@@ -188,13 +188,13 @@
 - [ ] Commit + push
 
 ## M18 — Advancements & Progression Tracking
-- [ ] Create advancement tree JSON (root: craft wooden weapon)
-- [ ] Advancements for each tier reached
-- [ ] Advancements for casting first piston
-- [ ] Advancements for coated armor set
-- [ ] Advancements for redstone automation
-- [ ] Custom advancement icons
-- [ ] Commit + push
+- [x] Create advancement tree JSON (root: craft wooden weapon)
+- [x] Advancements for each tier reached
+- [x] Advancements for casting first piston
+- [x] Advancements for coated armor set (piston/foundry path)
+- [x] Advancements for redstone automation
+- [x] Custom advancement icons
+- [x] Commit + push
 
 ## M19 — Config & Balance
 - [ ] Data-driven config for stats, push limits, durability, fuel requirements

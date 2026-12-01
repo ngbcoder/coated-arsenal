@@ -1,0 +1,25 @@
+{
+  "parent": "weaponsreworked:mold",
+  "display": {
+    "icon": {
+      "id": "weaponsreworked:melter"
+    },
+    "title": "Piping Hot",
+    "description": "Build a Melter and connect your foundry.",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_melter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["weaponsreworked:melter"]
+          }
+        ]
+      }
+    }
+  }
+}
